@@ -201,6 +201,13 @@ h1,h2,h3{font-family:'Playfair Display',serif}
   pointer-events:none;
 }
 
+/* IMPORTANT FIX:
+   Once the zipper opens, let clicks reach the two name fields
+   underneath the zipper layer. */
+.zip-area.zip-open{
+  pointer-events:none;
+}
+
 .gate-fields{
   display:none;
   margin-top:25px;
@@ -456,8 +463,11 @@ footer{
       <h2>Before we begin... 💗</h2>
       <p>Enter the names to personalize this little experience.</p>
 
-      <input id="myNameInput" placeholder="Enter Habby's name">
-      <input id="herNameInput" placeholder="Enter your name">
+      <label for="myNameInput" style="display:block;text-align:left;margin-top:14px;color:#ffe4f3;font-weight:600;">Your name</label>
+      <input id="myNameInput" type="text" placeholder="Type Habby Mwendwa" autocomplete="name" required>
+
+      <label for="herNameInput" style="display:block;text-align:left;margin-top:8px;color:#ffe4f3;font-weight:600;">Her name</label>
+      <input id="herNameInput" type="text" placeholder="Type her name" autocomplete="off" required>
 
       <button class="main-btn" onclick="enterWorld()">
         Enter Our Little World ❤️
@@ -791,13 +801,21 @@ function enterWorld(){
   const enteredHerName=document.getElementById("herNameInput").value.trim();
   const error=document.getElementById("gateError");
 
+  if(!enteredMyName){
+    error.textContent="Please type your name in the first box.";
+    document.getElementById("myNameInput").focus();
+    return;
+  }
+
   if(enteredMyName.toLowerCase()!==MY_NAME.toLowerCase()){
-    error.textContent="Please enter the correct first name to continue.";
+    error.textContent="For this version, the first name must be Habby Mwendwa.";
+    document.getElementById("myNameInput").focus();
     return;
   }
 
   if(!enteredHerName){
-    error.textContent="Please enter your name too.";
+    error.textContent="Please type her name in the second box.";
+    document.getElementById("herNameInput").focus();
     return;
   }
 
