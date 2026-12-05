@@ -4,746 +4,530 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love Surprise 4.0 ❤️</title>
-
+<title>Love Surprise 5.0 ❤️</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --pink:#ff6f9f;
+  --purple:#a78bfa;
+  --bg:#100c20;
+  --panel:rgba(255,255,255,.09);
+  --text:#fff4fa;
+  --muted:#d6c7dc;
+}
 *{box-sizing:border-box}
-
-:root{
- --pink:#ff4f9a;
- --rose:#ff86b7;
- --purple:#9b6bff;
- --lavender:#d9b8ff;
- --dark:#130b27;
- --glass:rgba(255,255,255,.09);
-}
-
 body{
- margin:0;
- min-height:100vh;
- color:white;
- font-family:'Trebuchet MS',Arial,sans-serif;
- background:
- radial-gradient(circle at 15% 15%,#713d83 0%,transparent 35%),
- radial-gradient(circle at 90% 80%,#702d68 0%,transparent 35%),
- linear-gradient(135deg,#10091f,#26123d,#401c4b);
- overflow-x:hidden;
+  margin:0;font-family:'DM Sans',sans-serif;color:var(--text);
+  background:radial-gradient(circle at top left,#51245d 0,#211431 38%,#100c20 78%);
+  min-height:100vh;overflow-x:hidden;
 }
-
 body.light{
- color:#54284d;
- background:linear-gradient(135deg,#ffe0ec,#e6d5ff,#ffd5e6);
+  --bg:#fff0f6;--panel:rgba(255,255,255,.75);--text:#49233f;--muted:#76576e;
+  background:linear-gradient(135deg,#ffe0ed,#eee3ff,#fff5f8);
 }
-
-header{text-align:center;padding:25px 12px 8px}
-header h1{
- font-size:clamp(29px,6vw,46px);
- margin:8px;
- background:linear-gradient(90deg,#ff8cbd,#e4bdff,#fff);
- -webkit-background-clip:text;
- color:transparent;
-}
-header p{opacity:.8}
-
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
- padding:12px;
-}
-
+button,input,textarea{font:inherit}
 button{
- border:0;
- border-radius:25px;
- padding:12px 18px;
- background:linear-gradient(120deg,#ff4f9a,#9864ff);
- color:white;
- font-weight:bold;
- cursor:pointer;
- transition:.25s;
+  border:0;border-radius:14px;padding:12px 18px;cursor:pointer;
+  color:white;background:linear-gradient(135deg,var(--pink),#a855f7);
+  font-weight:700;transition:.2s;
 }
-button:hover{transform:translateY(-3px);filter:brightness(1.12)}
-.secondary{background:#ffffff18;border:1px solid #ffffff45}
-input,textarea,select{
- width:100%;
- padding:14px;
- margin:8px 0 15px;
- border:1px solid #ffffff55;
- border-radius:13px;
- background:#ffffff16;
- color:inherit;
- font-size:16px;
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+input,textarea{
+  width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff35;
+  background:#ffffff12;color:var(--text);outline:none;margin:7px 0 13px;
 }
-input::placeholder,textarea::placeholder{color:inherit;opacity:.6}
-select option{color:#241334}
-textarea{min-height:100px}
-
-label{display:block;text-align:left;margin-top:10px}
-
-.container{width:min(950px,94%);margin:12px auto 45px}
-
-.panel{
- background:var(--glass);
- border:1px solid #ffffff28;
- border-radius:25px;
- padding:25px;
- margin:16px 0;
- backdrop-filter:blur(15px);
- box-shadow:0 15px 40px #0003;
-}
-
-body.light .panel{
- background:#ffffffa8;
- border-color:#ffffff;
-}
-
-h2{text-align:center}
-.center{text-align:center}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+textarea{resize:vertical;min-height:90px}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:clamp(2.2rem,7vw,4rem);margin:10px 0}
+h2{font-size:2rem}
+p{line-height:1.7;color:var(--muted)}
+a{color:var(--pink)}
 .hidden{display:none!important}
-.message{
- font-size:19px;
- line-height:1.7;
- text-align:center;
- min-height:40px;
+#gate{
+  min-height:100vh;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(circle at top,#65365f,#171025 70%);
 }
-.small{font-size:13px;opacity:.75;text-align:center}
-.big{font-size:clamp(23px,5vw,35px);line-height:1.5;text-align:center}
-.actions{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:10px;
- margin:18px 0;
+.gate-card,.panel,.card{
+  background:var(--panel);border:1px solid #ffffff20;
+  backdrop-filter:blur(16px);border-radius:24px;
+  box-shadow:0 18px 60px #0003;
 }
-
-.hero{
- padding:35px 15px;
- text-align:center;
-}
-.hero .big{margin:20px 0}
-
-.featured{
- background:linear-gradient(135deg,#ff5b9e66,#9b6bff66);
- border:1px solid #ffffff50;
- border-radius:20px;
- padding:22px;
- text-align:center;
- margin-top:20px;
-}
-
-.feature-icon{font-size:55px;animation:pulse 2s infinite}
-@keyframes pulse{50%{transform:scale(1.12)}}
-
-.heart{
- position:fixed;
- bottom:-40px;
- pointer-events:none;
- animation:floatUp 7s linear forwards;
- z-index:-1;
-}
-@keyframes floatUp{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
-
-.pop{animation:pop .5s ease}
-@keyframes pop{50%{transform:scale(1.08)}}
-
-.envelope{
- width:190px;height:125px;
- margin:25px auto;
- position:relative;
- background:#ff75aa;
- border-radius:12px;
- cursor:pointer;
- box-shadow:0 10px 25px #0004;
-}
-.envelope:before{
- content:"";
- position:absolute;
- top:0;left:0;
- width:0;height:0;
- border-left:95px solid transparent;
- border-right:95px solid transparent;
- border-top:75px solid #ffc0dc;
-}
-.envelope:after{
- content:"💌";
- position:absolute;
- top:43px;left:78px;
- font-size:32px;
-}
-
-#board{
- display:grid;
- grid-template-columns:repeat(4,65px);
- gap:4px;
- justify-content:center;
- margin:20px auto;
-}
-.square{
- width:65px;height:65px;
- border-radius:7px;
- display:grid;
- place-items:center;
- font-size:30px;
- background:#eadbff;
- color:#39234f;
- cursor:pointer;
-}
-.square:nth-child(even){background:#ad91cc}
-.square.selected{outline:4px solid #ff5fa2}
-.square.target{box-shadow:inset 0 0 0 5px #ffe66d}
-
-.memory{
- background:#ffffff14;
- border-radius:13px;
- padding:13px;
- margin:10px 0;
- display:flex;
- justify-content:space-between;
- gap:10px;
- align-items:center;
-}
-.memory span{overflow-wrap:anywhere}
-
-footer{text-align:center;padding:20px;opacity:.7}
+.gate-card{width:min(440px,100%);padding:32px;text-align:center}
+.gate-card .logo{font-size:3rem}
+#app{max-width:1150px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:'Playfair Display',serif;font-size:1.4rem}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+nav button{padding:10px 13px;background:#ffffff16;border:1px solid #ffffff20}
+nav button.active{background:linear-gradient(135deg,var(--pink),#a855f7)}
+section{display:none;animation:fade .35s ease}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:38px 24px;text-align:center;margin-bottom:20px}
+.panel{padding:24px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{padding:20px;text-align:center}
+.big{font-size:2.5rem}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.result{margin-top:15px;padding:15px;border-radius:14px;background:#ffffff12;line-height:1.7}
+.item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  padding:12px;margin:9px 0;border-radius:12px;background:#ffffff12;text-align:left}
+.item button{padding:7px 10px;font-size:.8rem}
+.letter{font-family:'Playfair Display',serif;font-size:1.15rem;line-height:2}
+.gift{font-size:3.8rem;cursor:pointer;display:block;margin:8px auto}
+.gift.open{animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.3) rotate(8deg)}}
+.star{display:inline-block;font-size:1.8rem;animation:twinkle 1.5s infinite alternate}
+@keyframes twinkle{to{transform:scale(1.25);filter:brightness(1.6)}}
+#floating{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.float-heart{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+footer{text-align:center;padding:30px;color:var(--muted)}
+#knightBoard{display:grid;grid-template-columns:repeat(4,1fr);max-width:280px;margin:15px auto}
+.square{aspect-ratio:1;border-radius:0;padding:0;font-size:2rem;color:#3a2144;background:#f5d7e8}
+.square:nth-child(8n+1),.square:nth-child(8n+3),
+.square:nth-child(8n+6),.square:nth-child(8n+8){background:#9b6e9e;color:white}
+@media(max-width:600px){#app{padding:13px}.hero{padding:25px 12px}.panel{padding:17px}nav button{font-size:.8rem}}
 </style>
 </head>
-
 <body>
+<div id="floating"></div>
 
-<header>
-<h1>💗 Love Surprise 4.0 💗</h1>
-<p>A little universe of beautiful moments and surprises</p>
-</header>
-
-<!-- NAME ENTRANCE -->
-<section id="entrance" class="container panel hero">
- <div class="feature-icon">💞</div>
- <h2>Welcome to Our Little World</h2>
- <p class="message">
- Before the surprises begin, let's get to know who's entering.
- </p>
-
- <label for="myName">Enter my name</label>
- <input id="myName" placeholder="Enter my name">
-
- <label for="herName">Enter your name</label>
- <input id="herName" placeholder="Enter your name">
-
- <div class="actions">
-  <button onclick="enterWorld()">Unlock Our World ❤️</button>
- </div>
-
- <p id="entranceMessage" class="message"></p>
- <p class="small">A little name check before the fun begins ✨</p>
-</section>
-
-<!-- MAIN WEBSITE -->
-<div id="world" class="hidden">
-
-<nav>
- <button onclick="showSection('home')">🏠 Home</button>
- <button onclick="showSection('questions')">💌 Questions</button>
- <button onclick="showSection('letter')">✉️ Letter</button>
- <button onclick="showSection('jar')">🫙 Memories</button>
- <button onclick="showSection('fun')">🎮 Fun</button>
-</nav>
-
-<main class="container">
-
-<section id="home" class="panel hero">
- <div class="feature-icon">🌹</div>
- <h2 id="personalWelcome">Welcome!</h2>
- <p class="big">This little world is filled with surprises.</p>
-
- <div class="featured">
-  <div class="feature-icon">🎁</div>
-  <h2>Today's Featured Surprise</h2>
-  <p id="featuredText" class="message">
-   Every beautiful day starts with a little kindness.
-  </p>
-  <button onclick="dailySurprise()">Reveal Today's Surprise ✨</button>
- </div>
-
- <div class="featured">
-  <h2>💖 A Little Reminder</h2>
-  <p class="message">
-   The best memories are often made from simple moments,
-   laughter, kindness and thoughtful actions.
-  </p>
- </div>
-
- <div class="actions">
-  <button onclick="showSection('questions')">Explore the Questions 💌</button>
-  <button onclick="showSection('letter')">Open a Secret Letter ✉️</button>
- </div>
-</section>
-
-<section id="questions" class="panel hidden center">
- <h2>🌸 Endless Question Garden</h2>
- <p class="small">Keep discovering new questions!</p>
- <p id="questionCount" class="small"></p>
- <div id="questionText" class="big">Ready for a question?</div>
- <div id="answerButtons" class="actions"></div>
- <p id="questionResponse" class="message"></p>
- <div class="actions">
-  <button onclick="nextQuestion()">Next Question ➜</button>
-  <button class="secondary" onclick="randomQuestion()">🎲 Surprise Me</button>
- </div>
-</section>
-
-<section id="letter" class="panel hidden center">
- <h2>✉️ Secret Love Letter</h2>
- <p>A special message is waiting inside...</p>
- <div class="envelope" onclick="openLetter()"></div>
- <button onclick="openLetter()">Open the Letter 💗</button>
- <p id="letterText" class="message"></p>
- <button class="secondary" onclick="closeLetter()">Close Letter</button>
-</section>
-
-<section id="jar" class="panel hidden">
- <h2>🫙 Our Memory Jar</h2>
- <p class="center">Save little moments worth remembering.</p>
- <textarea id="memoryInput" placeholder="Write a favourite memory..."></textarea>
- <div class="actions">
-  <button onclick="saveMemory()">Save Memory 💖</button>
- </div>
- <h3 class="center">Saved Memories</h3>
- <div id="memoryList"></div>
- <p class="small">Memories are saved in this browser on this device.</p>
-</section>
-
-<section id="fun" class="panel hidden center">
- <h2>🎮 The Fun Corner</h2>
-
- <div class="panel">
-  <h3>🌷 Compliment Machine</h3>
-  <p id="compliment" class="message">Tap for a lovely message.</p>
-  <button onclick="newCompliment()">Give Me a Compliment ✨</button>
- </div>
-
- <div class="panel">
-  <h3>🌈 Mood Corner</h3>
-  <select id="mood">
-   <option value="happy">😊 Happy</option>
-   <option value="tired">😴 Tired</option>
-   <option value="sad">🌧️ A little down</option>
-   <option value="excited">🤩 Excited</option>
-   <option value="calm">🌿 Calm</option>
-  </select>
-  <button onclick="showMood()">Send Me a Message</button>
-  <p id="moodMessage" class="message"></p>
- </div>
-
- <div class="panel">
-  <h3>♟️ Tiny Chess Challenge</h3>
-  <p>Move the white knight from B1 to C3.</p>
-  <div id="board"></div>
-  <p id="chessMessage">Select the knight and move it to the gold square.</p>
-  <button class="secondary" onclick="resetChess()">Restart Puzzle</button>
- </div>
-
- <div class="panel">
-  <h3>💞 Heart Tap Challenge</h3>
-  <div id="heartScore" class="big">0 ❤️</div>
-  <button onclick="tapHeart()">TAP THE HEART 💗</button>
-  <button class="secondary" onclick="resetHeart()">Reset Score</button>
- </div>
-
-</section>
-
-</main>
+<div id="gate">
+  <div class="gate-card">
+    <div class="logo">💗✨🌹</div>
+    <h1>A Little Love Universe</h1>
+    <p>A little place full of smiles, surprises and lovely memories.</p>
+    <label for="myName">Enter my name</label>
+    <input id="myName" placeholder="Enter my name" autocomplete="off">
+    <label for="herName">Enter your name</label>
+    <input id="herName" placeholder="Your beautiful name" autocomplete="off">
+    <button onclick="enterWorld()" style="width:100%">Open our universe ✨</button>
+    <p id="gateError" class="small"></p>
+    <p class="small">A playful entrance, not a secure login.</p>
+  </div>
 </div>
 
-<footer>
-Made with kindness and a little sparkle ❤️
-</footer>
+<div id="app" class="hidden">
+<header>
+  <div class="brand">🌙 Love Surprise 5.0</div>
+  <button onclick="toggleTheme()">☀️ / 🌙 Theme</button>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('questions',this)">Questions</button>
+  <button onclick="showPage('letter',this)">Letter</button>
+  <button onclick="showPage('memories',this)">Memories</button>
+  <button onclick="showPage('timeline',this)">Timeline</button>
+  <button onclick="showPage('gifts',this)">Gift Boxes</button>
+  <button onclick="showPage('wishes',this)">Star Wishes</button>
+  <button onclick="showPage('fun',this)">Fun & Games</button>
+  <button onclick="showPage('secret',this)">Secret 💌</button>
+</nav>
+
+<section id="home" class="active">
+  <div class="panel hero">
+    <div class="big">💖🌷✨</div>
+    <p>WELCOME TO YOUR LITTLE UNIVERSE</p>
+    <h1 id="welcomeTitle">A place for smiles</h1>
+    <p>Every visit brings a new little surprise. Explore, write wishes, save memories and enjoy the moment.</p>
+    <button onclick="dailySurprise()">Reveal today's surprise ✨</button>
+    <div id="dailyResult" class="result">Your surprise is waiting...</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="big">🌹</div><h3>Question Garden</h3><p>Discover a new question every time.</p></div>
+    <div class="card"><div class="big">🎁</div><h3>Mystery Gifts</h3><p>Choose a box and uncover a surprise.</p></div>
+    <div class="card"><div class="big">⭐</div><h3>Star Wishes</h3><p>Write a wish and keep it close.</p></div>
+    <div class="card"><div class="big">📖</div><h3>Memory Jar</h3><p>Save little moments in this browser.</p></div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="panel">
+    <h2>🌸 The Question Garden</h2>
+    <p>Pick a question and enjoy a little conversation.</p>
+    <button onclick="newQuestion()">Give me a question 💗</button>
+    <div id="questionResult" class="result">Your first question is waiting...</div>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="panel">
+    <h2>💌 A Little Letter</h2>
+    <div class="letter">
+      Dear <span class="her"></span>,<br><br>
+      I made this little universe to bring a smile to your day.
+      May you always find reasons to laugh, courage to follow your dreams,
+      and people who appreciate the wonderful person you are.<br><br>
+      Never forget that your ideas matter, your kindness matters,
+      and your happiness matters. Keep shining in your own way. 🌷<br><br>
+      With warm wishes,<br>
+      <strong>Habby ❤️</strong>
+    </div>
+  </div>
+</section>
+
+<section id="memories">
+  <div class="panel">
+    <h2>📖 The Memory Jar</h2>
+    <p>Write a happy moment or a memory you would like to keep.</p>
+    <textarea id="memoryInput" placeholder="Write a little memory..."></textarea>
+    <button onclick="saveMemory()">Put it in the jar 🫙</button>
+    <div id="memoryList"></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="panel">
+    <h2>🌹 Our Little Timeline</h2>
+    <p>Add meaningful moments, celebrations or milestones.</p>
+    <label for="eventDate">Date</label>
+    <input type="date" id="eventDate">
+    <label for="eventTitle">Moment title</label>
+    <input id="eventTitle" placeholder="A day worth remembering">
+    <label for="eventNote">A few words about it</label>
+    <textarea id="eventNote" placeholder="What made this moment special?"></textarea>
+    <button onclick="addTimeline()">Add to timeline ✨</button>
+    <div id="timelineList"></div>
+  </div>
+</section>
+
+<section id="gifts">
+  <div class="panel">
+    <h2>🎁 Mystery Gift Boxes</h2>
+    <p>Choose any box to reveal a little surprise. You can open them again!</p>
+    <div class="grid">
+      <div class="card"><span class="gift" onclick="openGift(0,this)">🎁</span><h3>Gift of Joy</h3><div id="gift0" class="muted">Tap to open</div></div>
+      <div class="card"><span class="gift" onclick="openGift(1,this)">🎁</span><h3>Gift of Kindness</h3><div id="gift1" class="muted">Tap to open</div></div>
+      <div class="card"><span class="gift" onclick="openGift(2,this)">🎁</span><h3>Gift of Dreams</h3><div id="gift2" class="muted">Tap to open</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="wishes">
+  <div class="panel">
+    <h2>⭐ The Star Wishes</h2>
+    <p>Write a wish, a goal or something you hope to do one day.</p>
+    <textarea id="wishInput" placeholder="My wish is..."></textarea>
+    <button onclick="addWish()">Send my wish to the stars ⭐</button>
+    <div id="wishList"></div>
+  </div>
+</section>
+
+<section id="fun">
+  <div class="panel">
+    <h2>😊 Reasons to Smile</h2>
+    <p>Press the button whenever you need a little encouragement.</p>
+    <button onclick="smileMessage()">Give me a reason to smile 💖</button>
+    <div id="smileResult" class="result">A kind message is waiting for you.</div>
+  </div>
+
+  <div class="panel">
+    <h2>🌈 Mood Corner</h2>
+    <p>How are you feeling today?</p>
+    <div class="grid">
+      <button onclick="setMood('Happy 😄')">Happy 😄</button>
+      <button onclick="setMood('Calm 🌿')">Calm 🌿</button>
+      <button onclick="setMood('Thoughtful 🌙')">Thoughtful 🌙</button>
+      <button onclick="setMood('Hopeful ✨')">Hopeful ✨</button>
+    </div>
+    <div id="moodResult" class="result">Choose the mood that fits today.</div>
+  </div>
+
+  <div class="panel">
+    <h2>💗 Heart Tap Challenge</h2>
+    <p>Tap the heart as many times as you can in 10 seconds.</p>
+    <div id="heartScore" class="big">0</div>
+    <button onclick="startHeartGame()">Start challenge</button>
+    <button onclick="tapHeart()">❤️ Tap!</button>
+    <div id="heartStatus" class="result">Ready when you are!</div>
+  </div>
+
+  <div class="panel">
+    <h2>♞ Mini Knight Puzzle</h2>
+    <p>Move the knight from B1 to C3. Tap a square to move. This is a tiny chess-inspired puzzle.</p>
+    <div id="knightBoard"></div>
+    <div id="knightStatus" class="result">Find the destination square!</div>
+    <button onclick="resetKnight()">Reset puzzle</button>
+  </div>
+</section>
+
+<section id="secret">
+  <div class="panel">
+    <h2>🔐 A Secret Just for You</h2>
+    <p>Enter the special word to reveal a hidden message.</p>
+    <input id="secretInput" placeholder="Enter the secret word" autocomplete="off">
+    <button onclick="unlockSecret()">Unlock my message 💌</button>
+    <div id="secretResult" class="result">A little secret is waiting...</div>
+    <p class="small">This is a playful surprise, not secure authentication.</p>
+  </div>
+</section>
+
+<footer>Made with kindness, creativity and a little sparkle. 💗</footer>
+</div>
 
 <script>
-const MY_NAME="Habby Mwendwa";
+const MY_NAME = "Habby Mwendwa";
+const SECRET_WORD = "kk";
 
-let specialName="";
-let senderName=MY_NAME;
-
-// NAME ENTRANCE
-function enterWorld(){
- const enteredMyName=document.getElementById("myName").value.trim();
- const enteredHerName=document.getElementById("herName").value.trim();
- const message=document.getElementById("entranceMessage");
-
- if(!enteredMyName || !enteredHerName){
-  message.textContent="Please enter both names first. 💗";
-  return;
- }
-
- if(enteredMyName.toLowerCase()!==MY_NAME.toLowerCase()){
-  message.textContent="That is not the correct name. Try again! 💌";
-  return;
- }
-
- if(enteredHerName.toLowerCase()===MY_NAME.toLowerCase()){
-  message.textContent="Please enter your own name in the second box. 🌸";
-  return;
- }
-
- senderName=MY_NAME;
- specialName=enteredHerName;
-
- localStorage.setItem("lovePerson",specialName);
-
- document.getElementById("entrance").classList.add("hidden");
- document.getElementById("world").classList.remove("hidden");
- document.getElementById("personalWelcome").textContent=
-  `Welcome, ${specialName}! ❤️`;
-
- createHearts(25);
-}
-
-// NAVIGATION
-function showSection(id){
- document.querySelectorAll("main section").forEach(section=>{
-  section.classList.add("hidden");
- });
- document.getElementById(id).classList.remove("hidden");
- if(id==="jar")renderMemories();
- if(id==="fun")renderBoard();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-// ENDLESS QUESTIONS
-const questions=[
- ["What makes a day special?","A kind message","A happy memory","A little surprise"],
- ["Which adventure sounds best?","A beach walk","A road trip","A movie night"],
- ["What is a lovely gift?","A handwritten note","A thoughtful surprise","Time together"],
- ["Which word feels nicest?","Kindness","Trust","Laughter"],
- ["What should every friendship have?","Respect","Honesty","Understanding"],
- ["Choose a magical place.","A garden of stars","A colourful castle","A quiet beach"],
- ["What makes a good memory?","A shared laugh","A kind action","A beautiful day"],
- ["Choose a little surprise.","A mystery box","A sweet letter","A treasure hunt"],
- ["Which superpower would you choose?","Making people smile","Understanding languages","Creating beautiful art"],
- ["What would you put in a time capsule?","A favourite photo","A special note","A tiny keepsake"],
- ["Choose a colour for happiness.","Sunshine yellow","Sky blue","Rose pink"],
- ["What is the best conversation?","Funny stories","Dreams for tomorrow","Honest thoughts"],
- ["What makes a place special?","Good company","Peace and quiet","Wonderful memories"],
- ["Choose a perfect afternoon.","Playing games","Exploring somewhere new","Reading and relaxing"],
- ["What should never be forgotten?","Kindness","Courage","Gratitude"],
- ["Choose a lovely sound.","Rain on the roof","Birds singing","A favourite song"],
- ["What would you discover?","A hidden garden","A secret library","A magical island"],
- ["What is worth celebrating?","Small achievements","New beginnings","Everyday kindness"],
- ["Choose a perfect surprise.","A mystery message","A treasure hunt","A beautiful card"],
- ["What makes people feel appreciated?","Listening","Encouragement","Thoughtful actions"]
+const questions = [
+ "What is one little thing that always makes you smile?",
+ "If you could visit any place, where would you go?",
+ "What song can instantly improve your mood?",
+ "What is one dream you hope to achieve?",
+ "What is your favourite way to spend a peaceful day?",
+ "What is one memory that makes you laugh?",
+ "If you could learn a new skill, what would it be?",
+ "What is something you are proud of?",
+ "What would your perfect celebration look like?",
+ "Which season do you enjoy most?",
+ "What is one kind thing someone has done for you?",
+ "If you could have any superpower, what would it be?",
+ "What is your favourite childhood game?",
+ "What makes a friendship meaningful?",
+ "What is one adventure you would love to experience?",
+ "What is a small thing you are grateful for today?",
+ "Which fictional world would you visit?",
+ "What is one goal you are working towards?",
+ "What always makes you curious?",
+ "What would you tell your future self?"
 ];
 
-let questionNumber=0;
-let currentQuestion=-1;
+const dailyMessages = [
+ "May today bring you a fresh reason to smile. 🌷",
+ "Your dreams deserve patience and effort. Keep going! ✨",
+ "A little kindness can make a big difference. 💗",
+ "You are allowed to grow at your own pace. 🌱",
+ "There is always something new to discover. 🌈",
+ "May your day be filled with peaceful moments. 🌙"
+];
 
-function randomQuestion(){
- currentQuestion=Math.floor(Math.random()*questions.length);
- showQuestion();
+const gifts = [
+ ["A pocket full of sunshine for your day ☀️","A reminder that small joys count 🌼","May laughter find you today 😄"],
+ ["You deserve kindness, including from yourself 💗","Your voice and ideas matter 🌷","Keep being thoughtful and brave ✨"],
+ ["May your goals grow into beautiful achievements 🌟","Keep believing in what you can learn 📚","Your next chapter can be wonderful 📖"]
+];
+
+const smiles = [
+ "You have the chance to make today a little brighter. ☀️",
+ "Your progress matters, even when it feels small. 🌱",
+ "You deserve moments of rest and happiness. 🌷",
+ "The world is full of things you have not discovered yet. 🌍",
+ "Your creativity can take you somewhere amazing. ✨",
+ "One difficult day does not define your whole story. 💗",
+ "Keep learning, growing and being yourself. 🌈",
+ "There is beauty in trying something new. 🌻"
+];
+
+let currentHer = "";
+let heartCount = 0;
+let heartActive = false;
+let heartEnd = null;
+let knightPosition = 1;
+
+function enterWorld(){
+  const entered = document.getElementById("myName").value.trim();
+  const her = document.getElementById("herName").value.trim();
+  if(entered.toLowerCase() !== MY_NAME.toLowerCase()){
+    document.getElementById("gateError").textContent = "That is not the name entered for this little surprise. Try again 💗";
+    return;
+  }
+  if(!her || her.toLowerCase() === MY_NAME.toLowerCase()){
+    document.getElementById("gateError").textContent = "Please enter your own name too. 🌷";
+    return;
+  }
+  currentHer = her;
+  document.getElementById("gate").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("welcomeTitle").textContent = "Welcome, " + her + " 💖";
+  document.querySelectorAll(".her").forEach(el => el.textContent = her);
+  renderMemories();
+  renderTimeline();
+  renderWishes();
+  renderKnight();
 }
 
-function showQuestion(){
- const q=questions[currentQuestion];
- document.getElementById("questionText").textContent=q[0];
- questionNumber++;
- document.getElementById("questionCount").textContent=
-  `Question ${questionNumber} • Keep exploring 🌸`;
-
- const area=document.getElementById("answerButtons");
- area.innerHTML="";
-
- q.slice(1).forEach(answer=>{
-  const button=document.createElement("button");
-  button.textContent=answer;
-  button.onclick=()=>chooseAnswer(answer);
-  area.appendChild(button);
- });
-
- document.getElementById("questionResponse").textContent="";
+function showPage(id,button){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
 }
 
-function chooseAnswer(answer){
- document.getElementById("questionResponse").textContent=
-  `Lovely choice, ${specialName}! "${answer}" 💗`;
- createHearts(5);
+function toggleTheme(){document.body.classList.toggle("light")}
+
+function dailySurprise(){
+  const today = new Date().toDateString();
+  let saved = localStorage.getItem("loveDaily_"+today);
+  if(!saved){
+    saved = dailyMessages[Math.floor(Math.random()*dailyMessages.length)];
+    localStorage.setItem("loveDaily_"+today,saved);
+  }
+  document.getElementById("dailyResult").textContent = saved;
 }
 
-function nextQuestion(){randomQuestion();}
-
-// SECRET LETTER
-function openLetter(){
- const lines=[
-  `Dear ${specialName},`,
-  "",
-  "This little letter is a reminder that kindness, laughter and thoughtful moments make life brighter.",
-  "",
-  "May you always have courage to follow your dreams, reasons to smile and people who respect you.",
-  "",
-  "Keep being wonderfully you.",
-  "",
-  `With warm wishes, ${senderName} ❤️`
- ];
-
- const output=document.getElementById("letterText");
- output.textContent="";
- let i=0;
-
- if(window.letterTimer)clearInterval(window.letterTimer);
-
- window.letterTimer=setInterval(()=>{
-  output.textContent+=lines[i]+"\n";
-  i++;
-  if(i>=lines.length)clearInterval(window.letterTimer);
- },450);
+function newQuestion(){
+  const q = questions[Math.floor(Math.random()*questions.length)];
+  document.getElementById("questionResult").textContent = q;
 }
 
-function closeLetter(){
- if(window.letterTimer)clearInterval(window.letterTimer);
- document.getElementById("letterText").textContent="";
+function getList(key){
+  try{return JSON.parse(localStorage.getItem(key)||"[]")}
+  catch(e){return []}
 }
-
-// MEMORY JAR
-function getMemories(){
- try{return JSON.parse(localStorage.getItem("loveMemories")||"[]")}
- catch{return []}
-}
+function saveList(key,list){localStorage.setItem(key,JSON.stringify(list))}
 
 function saveMemory(){
- const input=document.getElementById("memoryInput");
- const value=input.value.trim();
- if(!value){alert("Write a memory first.");return}
-
- const memories=getMemories();
- memories.unshift({text:value,date:new Date().toLocaleDateString()});
- localStorage.setItem("loveMemories",JSON.stringify(memories));
- input.value="";
- renderMemories();
- createHearts(8);
+  const input=document.getElementById("memoryInput");
+  const value=input.value.trim();
+  if(!value)return alert("Write a memory first. 💗");
+  const list=getList("loveMemories");
+  list.unshift({text:value,date:new Date().toLocaleDateString()});
+  saveList("loveMemories",list);
+  input.value="";
+  renderMemories();
 }
-
 function renderMemories(){
- const list=document.getElementById("memoryList");
- list.innerHTML="";
- const memories=getMemories();
-
- if(!memories.length){
-  list.textContent="Your jar is waiting for its first memory. 🌷";
-  return;
- }
-
- memories.forEach((memory,index)=>{
-  const item=document.createElement("div");
-  item.className="memory";
-
-  const text=document.createElement("span");
-  text.textContent=`💗 ${memory.text} (${memory.date})`;
-
-  const remove=document.createElement("button");
-  remove.className="secondary";
-  remove.textContent="Remove";
-  remove.onclick=()=>{
-   const updated=getMemories();
-   updated.splice(index,1);
-   localStorage.setItem("loveMemories",JSON.stringify(updated));
-   renderMemories();
-  };
-
-  item.append(text,remove);
-  list.appendChild(item);
- });
+  const list=getList("loveMemories");
+  document.getElementById("memoryList").innerHTML="";
+  list.forEach((m,i)=>{
+    const div=document.createElement("div");div.className="item";
+    const text=document.createElement("span");
+    text.textContent="💗 "+m.text+" — "+m.date;
+    const btn=document.createElement("button");btn.textContent="Delete";
+    btn.onclick=()=>{const a=getList("loveMemories");a.splice(i,1);saveList("loveMemories",a);renderMemories()};
+    div.append(text,btn);document.getElementById("memoryList").append(div);
+  });
 }
 
-// COMPLIMENT MACHINE
-const compliments=[
- "Your kindness can brighten an ordinary day. 🌸",
- "Your ideas deserve room to grow. ✨",
- "You bring your own special spark to the world. 💫",
- "Your effort matters, even when nobody sees it.",
- "Your laughter can make a moment unforgettable. 😊",
- "You deserve respect, patience and genuine kindness.",
- "Never underestimate the power of small good actions.",
- "There is something wonderful about being yourself. 💗",
- "Your dreams are worth working towards.",
- "You can make today a little brighter."
-];
-
-function newCompliment(){
- const item=compliments[Math.floor(Math.random()*compliments.length)];
- document.getElementById("compliment").textContent=item;
+function addTimeline(){
+  const date=document.getElementById("eventDate").value;
+  const title=document.getElementById("eventTitle").value.trim();
+  const note=document.getElementById("eventNote").value.trim();
+  if(!date||!title)return alert("Please add a date and title.");
+  const list=getList("loveTimeline");
+  list.push({date,title,note});
+  list.sort((a,b)=>a.date.localeCompare(b.date));
+  saveList("loveTimeline",list);
+  document.getElementById("eventTitle").value="";
+  document.getElementById("eventNote").value="";
+  renderTimeline();
+}
+function renderTimeline(){
+  const container=document.getElementById("timelineList");container.innerHTML="";
+  getList("loveTimeline").forEach((item,i)=>{
+    const div=document.createElement("div");div.className="item";
+    const content=document.createElement("div");
+    const title=document.createElement("strong");title.textContent="🌹 "+item.title;
+    const date=document.createElement("p");date.textContent=item.date+" — "+item.note;
+    content.append(title,date);
+    const btn=document.createElement("button");btn.textContent="Delete";
+    btn.onclick=()=>{const a=getList("loveTimeline");a.splice(i,1);saveList("loveTimeline",a);renderTimeline()};
+    div.append(content,btn);container.append(div);
+  });
 }
 
-// MOOD CORNER
-function showMood(){
- const mood=document.getElementById("mood").value;
- const messages={
-  happy:"Keep enjoying the little things that make today bright. ☀️",
-  tired:"Take a gentle break. Rest is important too. 🌙",
-  sad:"It's okay to have a difficult day. Be kind to yourself. 🌧️",
-  excited:"That excitement is wonderful! Enjoy the moment. 🎉",
-  calm:"Protect your peaceful moment and enjoy it. 🌿"
- };
- document.getElementById("moodMessage").textContent=messages[mood];
+function openGift(index,element){
+  const message=gifts[index][Math.floor(Math.random()*gifts[index].length)];
+  document.getElementById("gift"+index).textContent=message;
+  element.classList.remove("open");void element.offsetWidth;element.classList.add("open");
 }
 
-// DAILY SURPRISE
-function dailySurprise(){
- const surprises=[
-  "Today's mission: make someone smile with a kind word. 💗",
-  "Small steps can lead to beautiful things. 🌱",
-  "Remember three things you are grateful for. ✨",
-  "You deserve a moment of peace and happiness. 🌷",
-  "Create one memory worth keeping. 📸",
-  "Kindness is always a lovely choice. 💞"
- ];
-
- const today=new Date().toDateString();
- let saved=localStorage.getItem("dailySurprise");
- let data=null;
-
- try{data=JSON.parse(saved)}catch{}
-
- if(!data||data.date!==today){
-  data={
-   date:today,
-   message:surprises[Math.floor(Math.random()*surprises.length)]
-  };
-  localStorage.setItem("dailySurprise",JSON.stringify(data));
- }
-
- document.getElementById("featuredText").textContent=data.message;
+function addWish(){
+  const input=document.getElementById("wishInput");
+  const value=input.value.trim();if(!value)return alert("Write a wish first. ⭐");
+  const list=getList("loveWishes");
+  list.unshift({text:value,date:new Date().toLocaleDateString()});
+  saveList("loveWishes",list);input.value="";renderWishes();
+}
+function renderWishes(){
+  const container=document.getElementById("wishList");container.innerHTML="";
+  getList("loveWishes").forEach((w,i)=>{
+    const div=document.createElement("div");div.className="item";
+    const content=document.createElement("span");
+    content.textContent="⭐ "+w.text+" — "+w.date;
+    const btn=document.createElement("button");btn.textContent="Delete";
+    btn.onclick=()=>{const a=getList("loveWishes");a.splice(i,1);saveList("loveWishes",a);renderWishes()};
+    div.append(content,btn);container.append(div);
+  });
 }
 
-// CHESS PUZZLE
-let knightPosition=13;
-let selected=false;
-let chessSolved=false;
-const targetPosition=6;
-
-function renderBoard(){
- const board=document.getElementById("board");
- if(!board)return;
- board.innerHTML="";
-
- for(let i=0;i<16;i++){
-  const square=document.createElement("div");
-  square.className="square";
-
-  if(i===knightPosition){
-   square.textContent="♘";
-   if(selected)square.classList.add("selected");
-  }
-
-  if(i===targetPosition)square.classList.add("target");
-
-  square.onclick=()=>clickSquare(i);
-  board.appendChild(square);
- }
+function smileMessage(){
+  document.getElementById("smileResult").textContent=smiles[Math.floor(Math.random()*smiles.length)];
+}
+function setMood(mood){
+  document.getElementById("moodResult").textContent="Today you are feeling: "+mood+" Remember to be kind to yourself. 💗";
 }
 
-function clickSquare(position){
- if(chessSolved)return;
-
- if(position===knightPosition){
-  selected=!selected;
-  renderBoard();
-  return;
- }
-
- if(!selected){
-  document.getElementById("chessMessage").textContent="Select the knight first.";
-  return;
- }
-
- const fromRow=Math.floor(knightPosition/4);
- const fromCol=knightPosition%4;
- const toRow=Math.floor(position/4);
- const toCol=position%4;
-
- const rowDiff=Math.abs(fromRow-toRow);
- const colDiff=Math.abs(fromCol-toCol);
-
- if((rowDiff===2&&colDiff===1)||(rowDiff===1&&colDiff===2)){
-  knightPosition=position;
-  selected=false;
-
-  if(position===targetPosition){
-   chessSolved=true;
-   document.getElementById("chessMessage").textContent=
-    "Puzzle solved! You're a chess star! ♟️✨";
-   createHearts(15);
-  }else{
-   document.getElementById("chessMessage").textContent=
-    "Good move! Find the gold target square.";
-  }
- }else{
-  document.getElementById("chessMessage").textContent=
-   "Try a legal knight move!";
- }
- renderBoard();
+function startHeartGame(){
+  clearTimeout(heartEnd);
+  heartCount=0;heartActive=true;
+  document.getElementById("heartScore").textContent=heartCount;
+  document.getElementById("heartStatus").textContent="Go! You have 10 seconds!";
+  heartEnd=setTimeout(()=>{
+    heartActive=false;
+    document.getElementById("heartStatus").textContent="Time is up! You tapped "+heartCount+" times. Great fun! 💗";
+  },10000);
 }
-
-function resetChess(){
- knightPosition=13;
- selected=false;
- chessSolved=false;
- document.getElementById("chessMessage").textContent=
-  "Move the knight to the gold square.";
- renderBoard();
-}
-
-// HEART TAP GAME
-let heartCount=0;
-
 function tapHeart(){
- heartCount++;
- document.getElementById("heartScore").textContent=heartCount+" ❤️";
- createHearts(2);
+  if(!heartActive)return;
+  heartCount++;
+  document.getElementById("heartScore").textContent=heartCount;
 }
 
-function resetHeart(){
- heartCount=0;
- document.getElementById("heartScore").textContent="0 ❤️";
+function renderKnight(){
+  const board=document.getElementById("knightBoard");board.innerHTML="";
+  for(let i=0;i<16;i++){
+    const btn=document.createElement("button");btn.className="square";
+    btn.textContent=i===knightPosition?"♞":i===10?"★":"";
+    btn.setAttribute("aria-label","Square "+(i+1));
+    btn.onclick=()=>moveKnight(i);
+    board.append(btn);
+  }
+}
+function moveKnight(target){
+  const row=Math.floor(knightPosition/4),col=knightPosition%4;
+  const tr=Math.floor(target/4),tc=target%4;
+  if((Math.abs(row-tr)===2&&Math.abs(col-tc)===1)||(Math.abs(row-tr)===1&&Math.abs(col-tc)===2)){
+    knightPosition=target;renderKnight();
+    document.getElementById("knightStatus").textContent=target===10?"Puzzle complete! You found the star! ⭐":"Nice move! Keep going.";
+  }else{
+    document.getElementById("knightStatus").textContent="That square is not a knight move. Try another one!";
+  }
+}
+function resetKnight(){
+  knightPosition=1;renderKnight();
+  document.getElementById("knightStatus").textContent="Find the destination square!";
 }
 
-// FLOATING HEARTS
-function createHearts(amount=1){
- for(let i=0;i<amount;i++){
-  const heart=document.createElement("div");
-  heart.className="heart";
-  heart.textContent=["💗","💖","💕","❤️","✨"][Math.floor(Math.random()*5)];
-  heart.style.left=Math.random()*100+"vw";
-  heart.style.fontSize=(18+Math.random()*22)+"px";
-  heart.style.animationDuration=(4+Math.random()*5)+"s";
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),9500);
- }
+function unlockSecret(){
+  const word=document.getElementById("secretInput").value.trim().toLowerCase();
+  const result=document.getElementById("secretResult");
+  if(word===SECRET_WORD){
+    result.textContent="💌 "+currentHer+", may you always remember that you deserve respect, kindness, laughter and the freedom to follow your dreams. Keep shining! 🌟 — Habby";
+  }else{
+    result.textContent="Not quite! Try the special word again. 💗";
+  }
 }
 
-setInterval(()=>createHearts(1),1800);
-
-// OPTIONAL THEME
-function toggleTheme(){
- document.body.classList.toggle("light");
- localStorage.setItem(
-  "loveTheme",
-  document.body.classList.contains("light")?"light":"dark"
- );
+function makeHeart(){
+  const heart=document.createElement("span");
+  heart.className="float-heart";heart.textContent=["💗","💕","✨","🌸"][Math.floor(Math.random()*4)];
+  heart.style.left=Math.random()*100+"%";
+  heart.style.fontSize=(14+Math.random()*22)+"px";
+  const duration=5+Math.random()*6;heart.style.animationDuration=duration+"s";
+  document.getElementById("floating").append(heart);
+  setTimeout(()=>heart.remove(),duration*1000);
 }
+setInterval(makeHeart,800);
 
-if(localStorage.getItem("loveTheme")==="light"){
- document.body.classList.add("light");
-}
-
-// EXTRA NAV BUTTONS
-const themeButton=document.createElement("button");
-themeButton.className="secondary";
-themeButton.textContent="🌙 Change Theme";
-themeButton.onclick=toggleTheme;
-document.querySelector("nav").appendChild(themeButton);
-
-renderBoard();
+document.getElementById("myName").addEventListener("keydown",e=>{if(e.key==="Enter")enterWorld()});
+document.getElementById("herName").addEventListener("keydown",e=>{if(e.key==="Enter")enterWorld()});
+document.getElementById("secretInput").addEventListener("keydown",e=>{if(e.key==="Enter")unlockSecret()});
 </script>
 </body>
 </html>
