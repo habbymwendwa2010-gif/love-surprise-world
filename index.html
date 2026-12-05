@@ -4,621 +4,1187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love Surprise 5.1 ❤️</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+<title>Love Surprise World ❤️</title>
 
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
 :root{
-  --pink:#ff6f9f;--purple:#a78bfa;--text:#fff4fa;
-  --muted:#d6c7dc;--panel:rgba(255,255,255,.09);
+  --pink:#ff6fae;
+  --rose:#ff477e;
+  --purple:#9b70ff;
+  --lavender:#e7d9ff;
+  --glass:rgba(255,255,255,.12);
+  --text:#fff8fc;
+  --muted:#f4ddec;
 }
-*{box-sizing:border-box}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
-  margin:0;min-height:100vh;color:var(--text);
+  min-height:100vh;
   font-family:'DM Sans',sans-serif;
-  background:radial-gradient(circle at top left,#51245d,#211431 45%,#100c20 90%);
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 15%,#783d83 0,transparent 35%),
+    radial-gradient(circle at 85% 20%,#bd477f 0,transparent 35%),
+    radial-gradient(circle at 50% 90%,#44316e 0,transparent 45%),
+    linear-gradient(135deg,#180e32,#35143f,#541b45);
+  background-attachment:fixed;
+  overflow-x:hidden;
 }
-body.light{
-  --text:#49233f;--muted:#76576e;--panel:rgba(255,255,255,.75);
-  background:linear-gradient(135deg,#ffe0ed,#eee3ff,#fff5f8);
-}
+
 button,input,textarea{font:inherit}
-button{
-  border:0;border-radius:14px;padding:12px 18px;cursor:pointer;
-  color:white;background:linear-gradient(135deg,var(--pink),#a855f7);
-  font-weight:700;transition:.2s;
+button{cursor:pointer}
+
+h1,h2,h3{
+  font-family:'Playfair Display',serif;
 }
-button:hover{transform:translateY(-2px);filter:brightness(1.1)}
-input,textarea{
-  width:100%;padding:13px;border-radius:12px;
-  border:1px solid #ffffff35;background:#ffffff12;
-  color:var(--text);outline:none;margin:7px 0 13px;
-}
-input::placeholder,textarea::placeholder{color:var(--muted)}
-textarea{min-height:90px;resize:vertical}
-h1,h2,h3{font-family:'Playfair Display',serif}
-h1{font-size:clamp(2.2rem,7vw,4rem);margin:10px 0}
-h2{font-size:2rem}
-p{line-height:1.7;color:var(--muted)}
+
 .hidden{display:none!important}
-#floating{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-.float-heart{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
-@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
-.gate{
-  min-height:100vh;display:grid;place-items:center;padding:20px;
-  background:radial-gradient(circle at top,#65365f,#171025 70%);
+
+/* BACKGROUND DECORATION */
+
+#backgroundHearts{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
 }
-.gate-card,.panel,.card{
-  background:var(--panel);border:1px solid #ffffff20;
-  backdrop-filter:blur(16px);border-radius:24px;
-  box-shadow:0 18px 60px #0003;
+
+.floating-heart{
+  position:absolute;
+  bottom:-50px;
+  color:rgba(255,255,255,.24);
+  animation:floatUp linear infinite;
+  user-select:none;
 }
-.gate-card{width:min(460px,100%);padding:30px;text-align:center}
-.zip-area{height:190px;position:relative;margin:15px auto 22px;max-width:330px;overflow:hidden;border-radius:18px}
+
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0deg);opacity:0}
+  15%{opacity:1}
+  to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+
+.sparkle{
+  position:absolute;
+  color:#fff;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.3)}
+}
+
+/* HEART BURST */
+
+.heart-burst{
+  position:fixed;
+  z-index:9999;
+  pointer-events:none;
+  font-size:23px;
+  animation:heartJump .85s ease-out forwards;
+}
+
+@keyframes heartJump{
+  0%{opacity:1;transform:translate(0,0) scale(.5)}
+  55%{opacity:1;transform:translate(var(--x),-65px) scale(1.5) rotate(15deg)}
+  100%{opacity:0;transform:translate(var(--x2),-125px) scale(.6) rotate(-20deg)}
+}
+
+/* FULL SCREEN ZIPPER */
+
+#gate{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  width:100%;
+  height:100vh;
+  min-height:100svh;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle at 50% 40%,rgba(255,151,207,.25),transparent 40%),
+    linear-gradient(135deg,#260e3e,#71234f,#32184f);
+}
+
+.gate-content{
+  position:relative;
+  z-index:5;
+  width:min(90%,520px);
+  text-align:center;
+  padding:25px;
+}
+
+.gate-content h1{
+  font-size:clamp(2.3rem,7vw,4rem);
+  margin:15px 0;
+}
+
+.gate-content p{
+  color:#ffe4f3;
+  line-height:1.7;
+}
+
+.zip-area{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  z-index:2;
+}
+
 .zip-left,.zip-right{
-  position:absolute;top:0;width:50%;height:100%;
-  background:linear-gradient(145deg,#fa8eb8,#8c4cb4);
-  transition:transform 1.4s cubic-bezier(.7,0,.2,1);
+  width:50%;
+  height:100%;
+  position:relative;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.13),transparent 55%),
+    linear-gradient(145deg,#ff72b4,#8f3f91,#48245e);
+  transition:transform 1.35s cubic-bezier(.7,0,.2,1);
+  border:1px solid rgba(255,255,255,.16);
 }
-.zip-left{left:0;border-right:2px dashed #ffffff80}
-.zip-right{right:0;border-left:2px dashed #ffffff80}
+
+.zip-left{
+  border-right:1px solid rgba(255,255,255,.4);
+}
+
+.zip-right{
+  border-left:1px solid rgba(255,255,255,.4);
+}
+
 .zip-left:after,.zip-right:after{
-  content:"";position:absolute;top:0;bottom:0;width:2px;
-  background:repeating-linear-gradient(to bottom,#fff 0 7px,transparent 7px 13px);
-  opacity:.8;
+  content:"";
+  position:absolute;
+  inset:15px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:25px;
 }
-.zip-left:after{right:8px}.zip-right:after{left:8px}
+
 .zip-center{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  font-size:2.4rem;z-index:2;text-shadow:0 3px 12px #58224e;
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  font-size:clamp(55px,12vw,110px);
+  z-index:4;
+  filter:drop-shadow(0 0 25px #ff9acb);
+  transition:1s;
 }
-.zip-pull{
-  position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
-  border:3px solid white;border-radius:50%;width:58px;height:58px;
-  display:grid;place-items:center;background:#d84d92;
-  box-shadow:0 5px 20px #3b143c;
+
+.zip-button{
+  position:absolute;
+  left:50%;
+  top:calc(50% + 95px);
+  transform:translateX(-50%);
+  z-index:6;
+  border:2px solid white;
+  background:rgba(255,255,255,.18);
+  color:white;
+  padding:15px 27px;
+  border-radius:40px;
+  backdrop-filter:blur(10px);
+  font-weight:700;
+  box-shadow:0 0 25px rgba(255,120,190,.5);
 }
+
+.zip-button:hover{background:rgba(255,255,255,.3)}
+
 .zip-open .zip-left{transform:translateX(-105%)}
 .zip-open .zip-right{transform:translateX(105%)}
-.zip-open .zip-center,.zip-open .zip-pull{opacity:0;transition:opacity .3s}
-.gate-fields{opacity:0;max-height:0;overflow:hidden;transition:all .7s}
-.gate-fields.revealed{opacity:1;max-height:420px}
-#app{max-width:1150px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-family:'Playfair Display',serif;font-size:1.4rem}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-nav button{padding:10px 13px;background:#ffffff16;border:1px solid #ffffff20}
-nav button.active{background:linear-gradient(135deg,var(--pink),#a855f7)}
-section{display:none;animation:fade .35s ease}
-section.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{padding:38px 24px;text-align:center;margin-bottom:20px}
-.panel{padding:24px;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{padding:20px;text-align:center}
-.big{font-size:2.5rem}
-.result{margin-top:15px;padding:15px;border-radius:14px;background:#ffffff12;line-height:1.7}
-.item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px;margin:9px 0;border-radius:12px;background:#ffffff12;text-align:left}
-.item button{padding:7px 10px;font-size:.8rem}
-.letter{font-family:'Playfair Display',serif;font-size:1.15rem;line-height:2}
-.gift{font-size:3.8rem;cursor:pointer;display:block;margin:8px auto}
-.gift.open{animation:pop .5s}
-@keyframes pop{50%{transform:scale(1.3) rotate(8deg)}}
-.quiz-progress{height:10px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:15px 0}
-.quiz-progress div{height:100%;width:0;background:linear-gradient(90deg,#ff6f9f,#b68cff);transition:width .35s}
-.quiz-option{
-  display:block;width:100%;text-align:left;margin:10px 0;
-  background:#ffffff12;border:1px solid #ffffff25;color:var(--text);
+.zip-open .zip-center{opacity:0;transform:translate(-50%,-50%) scale(2)}
+.zip-open .zip-button{opacity:0;pointer-events:none}
+
+.gate-fields{
+  display:none;
+  margin-top:25px;
+  animation:appear .8s ease;
 }
-.quiz-option:hover{background:#ffffff25}
-.quiz-option.selected{background:linear-gradient(135deg,#ff6f9f,#9d64d6);border-color:white}
-.quiz-option:disabled{cursor:default;opacity:1}
-.star{font-size:1.8rem}
-#knightBoard{display:grid;grid-template-columns:repeat(4,1fr);max-width:280px;margin:15px auto}
-.square{aspect-ratio:1;border-radius:0;padding:0;font-size:2rem;color:#3a2144;background:#f5d7e8}
-.square:nth-child(8n+1),.square:nth-child(8n+3),.square:nth-child(8n+6),.square:nth-child(8n+8){background:#9b6e9e;color:white}
-footer{text-align:center;padding:30px;color:var(--muted)}
+
+.gate-fields.revealed{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.gate-fields input{
+  width:100%;
+  margin:7px 0;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.13);
+  color:white;
+  outline:none;
+}
+
+.gate-fields input::placeholder{color:#f8d9eb}
+
+/* GENERAL APP */
+
+#app{
+  position:relative;
+  z-index:1;
+  max-width:1100px;
+  margin:auto;
+  padding:25px 18px 60px;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+}
+
+.small-btn,.main-btn,.nav-btn{
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.13);
+  color:white;
+  border-radius:30px;
+  padding:11px 17px;
+  transition:.25s;
+}
+
+.small-btn:hover,.main-btn:hover,.nav-btn:hover{
+  background:rgba(255,255,255,.25);
+  transform:translateY(-3px);
+}
+
+.nav{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:20px 0 28px;
+}
+
+.nav-btn.active{
+  background:linear-gradient(120deg,#ff5d9e,#a66aff);
+  border-color:transparent;
+}
+
+.panel{
+  display:none;
+  animation:appear .45s ease;
+}
+
+.panel.active{display:block}
+
+.hero{
+  min-height:340px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:35px 20px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  background:
+    radial-gradient(circle at 50% 0,rgba(255,143,201,.23),transparent 60%),
+    rgba(255,255,255,.09);
+  backdrop-filter:blur(15px);
+  box-shadow:0 20px 70px rgba(0,0,0,.2);
+}
+
+.hero h1{
+  font-size:clamp(2.3rem,7vw,4.5rem);
+  margin:12px 0;
+}
+
+.hero p{
+  max-width:650px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.hero-heart{
+  font-size:65px;
+  animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  15%{transform:scale(1.2)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.13)}
+}
+
+.section-title{
+  font-size:2rem;
+  margin:25px 0 15px;
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin:20px 0;
+}
+
+.card{
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:22px;
+  padding:22px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+.card h3{font-size:1.35rem;margin-bottom:10px}
+.card p{color:var(--muted);line-height:1.65}
+
+.big-emoji{font-size:35px;margin-bottom:10px}
+
+.main-btn{
+  display:inline-block;
+  margin-top:14px;
+  background:linear-gradient(120deg,#ff5799,#a66aff);
+  border:none;
+  font-weight:700;
+}
+
+input,textarea{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:13px;
+  color:white;
+  background:rgba(255,255,255,.12);
+  outline:none;
+}
+
+input::placeholder,textarea::placeholder{color:#efd8e9}
+textarea{resize:vertical;min-height:100px}
+
+.result{
+  padding:16px;
+  margin-top:15px;
+  border-radius:15px;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  line-height:1.7;
+}
+
+.item{
+  padding:13px;
+  margin:9px 0;
+  border-radius:13px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.12);
+  line-height:1.6;
+}
+
+.item button{margin-left:8px}
+
+.progress{
+  height:9px;
+  background:rgba(255,255,255,.15);
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff6fae,#c19aff);
+  transition:.3s;
+}
+
+.choice{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:14px;
+  margin:9px 0;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.2);
+  color:white;
+  background:rgba(255,255,255,.1);
+}
+
+.choice:hover{background:rgba(255,255,255,.23)}
+.choice:disabled{opacity:.8;cursor:default}
+
+footer{
+  text-align:center;
+  padding:35px 10px 5px;
+  color:#e9cce0;
+  font-size:.9rem;
+}
+
 @media(max-width:600px){
-  #app{padding:13px}.hero{padding:25px 12px}.panel{padding:17px}
-  nav button{font-size:.8rem}.gate-card{padding:20px}
+  #app{padding:15px 12px 40px}
+  .nav{gap:6px}
+  .nav-btn{padding:9px 12px;font-size:.85rem}
+  .hero{min-height:300px}
+  .gate-content{padding:15px}
 }
 </style>
 </head>
+
 <body>
-<div id="floating"></div>
 
-<!-- ZIPPER ENTRANCE -->
-<div id="gate" class="gate">
-  <div class="gate-card">
-    <div class="big">🌙💗✨</div>
-    <p>WELCOME TO SOMETHING SPECIAL</p>
-    <h1>A Little Love Universe</h1>
-    <p>A magical little entrance to a world of smiles and surprises.</p>
+<div id="backgroundHearts"></div>
 
-    <div class="zip-area" id="zipArea">
-      <div class="zip-left"></div>
-      <div class="zip-right"></div>
-      <div class="zip-center">💖</div>
-      <button class="zip-pull" id="zipButton" onclick="openZipper()" aria-label="Open zipper">↓</button>
-    </div>
-    <button id="openZipText" onclick="openZipper()">Pull the zipper to open ✨</button>
+<!-- FULL SCREEN ZIPPER ENTRANCE -->
+<section id="gate">
+  <div class="gate-content">
+    <div class="big-emoji">💌</div>
+    <h1>Love Surprise World</h1>
+    <p>A little world of beautiful questions, happy memories and thoughtful surprises.</p>
 
     <div class="gate-fields" id="gateFields">
-      <h2>You're almost inside! 🌷</h2>
-      <label for="myName">Enter my name</label>
-      <input id="myName" placeholder="Enter my name" autocomplete="off">
-      <label for="herName">Enter your name</label>
-      <input id="herName" placeholder="Your name" autocomplete="off">
-      <button onclick="enterWorld()" style="width:100%">Enter our universe 💗</button>
-      <p id="gateError" class="small"></p>
-      <p class="small">This is a playful entrance, not a secure login.</p>
+      <h2>Before we begin... 💗</h2>
+      <p>Enter the names to personalize this little experience.</p>
+      <input id="myNameInput" placeholder="Enter Habby's name">
+      <input id="herNameInput" placeholder="Enter your name">
+      <button class="main-btn" onclick="enterWorld()">Enter Our Little World ❤️</button>
+      <p id="gateError" style="margin-top:10px"></p>
     </div>
   </div>
-</div>
 
-<div id="app" class="hidden">
-<header>
-  <div class="brand">🌙 Love Surprise 5.1</div>
-  <button onclick="toggleTheme()">☀️ / 🌙 Theme</button>
-</header>
-
-<nav>
-  <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('quiz',this)">Quiz</button>
-  <button onclick="showPage('letter',this)">Letter</button>
-  <button onclick="showPage('memories',this)">Memories</button>
-  <button onclick="showPage('timeline',this)">Timeline</button>
-  <button onclick="showPage('gifts',this)">Gifts</button>
-  <button onclick="showPage('wishes',this)">Wishes</button>
-  <button onclick="showPage('fun',this)">Fun & Games</button>
-  <button onclick="showPage('secret',this)">Secret 💌</button>
-</nav>
-
-<section id="home" class="active">
-  <div class="panel hero">
-    <div class="big">💖🌷✨</div>
-    <p>WELCOME TO YOUR LITTLE UNIVERSE</p>
-    <h1 id="welcomeTitle">A place for smiles</h1>
-    <p>A little place for happy moments, fun questions, surprises and creativity.</p>
-    <button onclick="dailySurprise()">Reveal today's surprise ✨</button>
-    <div id="dailyResult" class="result">Your surprise is waiting...</div>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="big">🧩</div><h3>Quiz Adventure</h3><p>Choose your answers and see your result.</p></div>
-    <div class="card"><div class="big">🎁</div><h3>Mystery Gifts</h3><p>Open a box to find a surprise.</p></div>
-    <div class="card"><div class="big">⭐</div><h3>Star Wishes</h3><p>Write a wish and keep it close.</p></div>
-    <div class="card"><div class="big">📖</div><h3>Memory Jar</h3><p>Save little moments in this browser.</p></div>
+  <div class="zip-area" id="zipArea">
+    <div class="zip-left"></div>
+    <div class="zip-right"></div>
+    <div class="zip-center">💗</div>
+    <button class="zip-button" id="zipButton" onclick="openZipper()">OPEN OUR WORLD ✨</button>
   </div>
 </section>
 
-<!-- MULTIPLE CHOICE QUIZ -->
-<section id="quiz">
-  <div class="panel">
-    <h2>🦋 The Little Quiz Adventure</h2>
-    <p>Choose the answer that feels right. Each choice takes you straight to the next question.</p>
-    <div class="quiz-progress"><div id="quizBar"></div></div>
-    <p id="quizCounter">Question 1 of 8</p>
-    <div id="quizArea">
-      <h3 id="quizQuestion">Ready for the adventure?</h3>
-      <div id="quizOptions"></div>
-      <div id="quizFeedback" class="result">Your adventure is about to begin!</div>
+<!-- MAIN APP -->
+<main id="app" class="hidden">
+
+  <header class="topbar">
+    <div class="logo">💗 Love Surprise World</div>
+    <button class="small-btn" onclick="toggleTheme()">🌙 Change mood</button>
+  </header>
+
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showPanel('home',this)">🏡 Home</button>
+    <button class="nav-btn" onclick="showPanel('quiz',this)">💞 Love Quiz</button>
+    <button class="nav-btn" onclick="showPanel('letter',this)">💌 Letter</button>
+    <button class="nav-btn" onclick="showPanel('memories',this)">📸 Memories</button>
+    <button class="nav-btn" onclick="showPanel('timeline',this)">🕰️ Timeline</button>
+    <button class="nav-btn" onclick="showPanel('gifts',this)">🎁 Gifts</button>
+    <button class="nav-btn" onclick="showPanel('wishes',this)">⭐ Wishes</button>
+    <button class="nav-btn" onclick="showPanel('fun',this)">🎮 Fun</button>
+    <button class="nav-btn" onclick="showPanel('secret',this)">🔐 Secret</button>
+  </nav>
+
+  <!-- HOME -->
+  <section class="panel active" id="home">
+    <div class="hero">
+      <div>
+        <div class="hero-heart">💖</div>
+        <h1 id="welcomeTitle">Welcome to our little world</h1>
+        <p id="welcomeText">A place for kind words, good memories, laughter and thoughtful surprises.</p>
+        <button class="main-btn" onclick="dailySurprise()">✨ Open today's surprise</button>
+        <div class="result" id="dailyResult">Your little surprise is waiting...</div>
+      </div>
     </div>
-    <div id="quizFinished" class="hidden">
-      <div class="big">🏆💗🌟</div>
-      <h2>You've completed the quiz!</h2>
-      <p id="quizFinal"></p>
-      <button onclick="restartQuiz()">Play the quiz again 🔄</button>
+
+    <h2 class="section-title">Explore your little world</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="big-emoji">💬</div>
+        <h3>Honest conversations</h3>
+        <p>Explore questions about trust, communication, kindness and understanding.</p>
+      </div>
+      <div class="card">
+        <div class="big-emoji">🌷</div>
+        <h3>Little reminders</h3>
+        <p>Discover thoughtful messages and reasons to appreciate the people around you.</p>
+      </div>
+      <div class="card">
+        <div class="big-emoji">📖</div>
+        <h3>Keep memories</h3>
+        <p>Save moments and messages that make you happy.</p>
+      </div>
     </div>
-    <button id="quizStart" onclick="startQuiz()">Start my quiz ✨</button>
-  </div>
-</section>
+  </section>
 
-<section id="letter">
-  <div class="panel">
-    <h2>💌 A Little Letter</h2>
-    <div class="letter">
-      Dear <span class="her"></span>,<br><br>
-      I made this little universe to bring a smile to your day.
-      May you always find reasons to laugh, courage to follow your dreams,
-      and people who appreciate the wonderful person you are.<br><br>
-      Your ideas matter, your kindness matters, and your happiness matters.
-      Keep shining in your own way. 🌷<br><br>
-      With warm wishes,<br><strong>Habby ❤️</strong>
+  <!-- QUIZ -->
+  <section class="panel" id="quiz">
+    <h2 class="section-title">💞 The Understanding Quiz</h2>
+    <div class="card">
+      <p>This is a fun conversation quiz, not a test of how much someone loves you. There are no wrong answers.</p>
+      <div class="progress"><div class="progress-fill" id="quizProgress"></div></div>
+      <p id="quizCount">Question 1 of 10</p>
+      <h2 id="quizQuestion" style="margin:18px 0">Loading...</h2>
+      <div id="quizChoices"></div>
+      <div class="result" id="quizFeedback">Choose the answer that feels most like you.</div>
+      <button class="main-btn" id="nextQuestion" onclick="nextQuiz()" disabled>Next question →</button>
+      <button class="small-btn" onclick="restartQuiz()">Restart quiz</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="memories">
-  <div class="panel">
-    <h2>📖 The Memory Jar</h2>
-    <p>Write a happy moment or a memory you would like to keep.</p>
-    <textarea id="memoryInput" placeholder="Write a little memory..."></textarea>
-    <button onclick="saveMemory()">Put it in the jar 🫙</button>
-    <div id="memoryList"></div>
-  </div>
-</section>
-
-<section id="timeline">
-  <div class="panel">
-    <h2>🌹 Our Little Timeline</h2>
-    <p>Add meaningful moments, celebrations or milestones.</p>
-    <label for="eventDate">Date</label>
-    <input type="date" id="eventDate">
-    <label for="eventTitle">Moment title</label>
-    <input id="eventTitle" placeholder="A day worth remembering">
-    <label for="eventNote">A few words about it</label>
-    <textarea id="eventNote" placeholder="What made this moment special?"></textarea>
-    <button onclick="addTimeline()">Add to timeline ✨</button>
-    <div id="timelineList"></div>
-  </div>
-</section>
-
-<section id="gifts">
-  <div class="panel">
-    <h2>🎁 Mystery Gift Boxes</h2>
-    <p>Choose a box to reveal a little surprise.</p>
-    <div class="grid">
-      <div class="card"><span class="gift" onclick="openGift(0,this)">🎁</span><h3>Gift of Joy</h3><div id="gift0">Tap to open</div></div>
-      <div class="card"><span class="gift" onclick="openGift(1,this)">🎁</span><h3>Gift of Kindness</h3><div id="gift1">Tap to open</div></div>
-      <div class="card"><span class="gift" onclick="openGift(2,this)">🎁</span><h3>Gift of Dreams</h3><div id="gift2">Tap to open</div></div>
+  <!-- LETTER -->
+  <section class="panel" id="letter">
+    <h2 class="section-title">💌 A little letter</h2>
+    <div class="card">
+      <h2>Dear <span class="herName">friend</span>,</h2>
+      <br>
+      <p style="line-height:2;color:var(--muted)">
+        Some of the best moments in life are made from simple things:
+        honest conversations, laughter, encouragement and people who make
+        ordinary days feel special.
+        <br><br>
+        May you always find reasons to smile, courage to follow your dreams,
+        and people who treat you with kindness and respect.
+        <br><br>
+        Never forget that you deserve friendship, care, honesty and happiness.
+      </p>
+      <br>
+      <h3>With warm wishes,</h3>
+      <h2>Habby ❤️</h2>
+      <button class="main-btn" onclick="heartBurstAtCenter()">Send some hearts 💗</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="wishes">
-  <div class="panel">
-    <h2>⭐ The Star Wishes</h2>
-    <p>Write a wish, a goal or something you hope to do one day.</p>
-    <textarea id="wishInput" placeholder="My wish is..."></textarea>
-    <button onclick="addWish()">Send my wish to the stars ⭐</button>
-    <div id="wishList"></div>
-  </div>
-</section>
-
-<section id="fun">
-  <div class="panel">
-    <h2>😊 Reasons to Smile</h2>
-    <button onclick="smileMessage()">Give me a reason to smile 💖</button>
-    <div id="smileResult" class="result">A kind message is waiting for you.</div>
-  </div>
-
-  <div class="panel">
-    <h2>🌈 Mood Corner</h2>
-    <p>How are you feeling today?</p>
-    <div class="grid">
-      <button onclick="setMood('Happy 😄')">Happy 😄</button>
-      <button onclick="setMood('Calm 🌿')">Calm 🌿</button>
-      <button onclick="setMood('Thoughtful 🌙')">Thoughtful 🌙</button>
-      <button onclick="setMood('Hopeful ✨')">Hopeful ✨</button>
+  <!-- MEMORIES -->
+  <section class="panel" id="memories">
+    <h2 class="section-title">📸 The Memory Jar</h2>
+    <div class="card">
+      <p>Save a happy moment, a funny story or something worth remembering.</p>
+      <textarea id="memoryInput" placeholder="Write a memory here..."></textarea>
+      <button class="main-btn" onclick="saveMemory()">Save memory 💗</button>
+      <div id="memoryList"></div>
     </div>
-    <div id="moodResult" class="result">Choose the mood that fits today.</div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <h2>💗 Heart Tap Challenge</h2>
-    <p>Tap the heart as many times as you can in 10 seconds.</p>
-    <div id="heartScore" class="big">0</div>
-    <button onclick="startHeartGame()">Start challenge</button>
-    <button onclick="tapHeart()">❤️ Tap!</button>
-    <div id="heartStatus" class="result">Ready when you are!</div>
-  </div>
+  <!-- TIMELINE -->
+  <section class="panel" id="timeline">
+    <h2 class="section-title">🕰️ Our Little Timeline</h2>
+    <div class="card">
+      <p>Add special moments to your personal timeline.</p>
+      <input id="timelineDate" type="date">
+      <input id="timelineTitle" placeholder="Moment title">
+      <textarea id="timelineDescription" placeholder="What happened?"></textarea>
+      <button class="main-btn" onclick="saveTimeline()">Add to timeline ✨</button>
+      <div id="timelineList"></div>
+    </div>
+  </section>
 
-  <div class="panel">
-    <h2>♞ Mini Knight Puzzle</h2>
-    <p>Move the knight from B1 to C3. Tap a square to move.</p>
-    <div id="knightBoard"></div>
-    <div id="knightStatus" class="result">Find the destination square!</div>
-    <button onclick="resetKnight()">Reset puzzle</button>
-  </div>
-</section>
+  <!-- GIFTS -->
+  <section class="panel" id="gifts">
+    <h2 class="section-title">🎁 Mystery Gift Boxes</h2>
+    <p style="color:var(--muted)">Choose a box. You never know which little surprise is inside!</p>
+    <div class="card-grid">
+      <div class="card" style="text-align:center">
+        <div class="big-emoji">🎁</div>
+        <h3>Gift One</h3>
+        <button class="main-btn" onclick="openGift(0)">Open gift</button>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="big-emoji">🎀</div>
+        <h3>Gift Two</h3>
+        <button class="main-btn" onclick="openGift(1)">Open gift</button>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="big-emoji">💝</div>
+        <h3>Gift Three</h3>
+        <button class="main-btn" onclick="openGift(2)">Open gift</button>
+      </div>
+    </div>
+    <div class="result" id="giftResult">Your mystery gifts are waiting...</div>
+  </section>
 
-<section id="secret">
-  <div class="panel">
-    <h2>🔐 A Secret Just for You</h2>
-    <p>Enter the special word to reveal a hidden message.</p>
-    <input id="secretInput" placeholder="Enter the secret word" autocomplete="off">
-    <button onclick="unlockSecret()">Unlock my message 💌</button>
-    <div id="secretResult" class="result">A little secret is waiting...</div>
-    <p class="small">This is a playful surprise, not secure authentication.</p>
-  </div>
-</section>
+  <!-- WISHES -->
+  <section class="panel" id="wishes">
+    <h2 class="section-title">⭐ The Wishes Garden</h2>
+    <div class="card">
+      <p>Write a wish, a goal or something positive you hope to do.</p>
+      <input id="wishInput" placeholder="Write your wish...">
+      <button class="main-btn" onclick="saveWish()">Plant my wish 🌱</button>
+      <div id="wishList"></div>
+    </div>
+  </section>
 
-<footer>Made with kindness, creativity and a little sparkle. 💗</footer>
-</div>
+  <!-- FUN -->
+  <section class="panel" id="fun">
+    <h2 class="section-title">🎮 The Fun Corner</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="big-emoji">🌸</div>
+        <h3>Random Kindness</h3>
+        <p id="kindnessText">Tap for a thoughtful reminder.</p>
+        <button class="main-btn" onclick="kindness()">Surprise me</button>
+      </div>
+      <div class="card">
+        <div class="big-emoji">🎲</div>
+        <h3>Conversation Starter</h3>
+        <p id="starterText">Find something interesting to talk about.</p>
+        <button class="main-btn" onclick="conversationStarter()">Pick a question</button>
+      </div>
+      <div class="card">
+        <div class="big-emoji">💗</div>
+        <h3>Heart Tap Challenge</h3>
+        <p>Tap as many hearts as you can in 10 seconds!</p>
+        <h2 id="heartScore">0</h2>
+        <p id="heartTimer">Ready?</p>
+        <button class="main-btn" onclick="startHeartGame()">Start game</button>
+        <button class="main-btn" onclick="tapHeart()">TAP 💗</button>
+      </div>
+      <div class="card">
+        <div class="big-emoji">😊</div>
+        <h3>Mood Corner</h3>
+        <p>How is your day going?</p>
+        <button class="small-btn" onclick="setMood('Happy 😊')">Happy</button>
+        <button class="small-btn" onclick="setMood('Calm 🌿')">Calm</button>
+        <button class="small-btn" onclick="setMood('A little tired 🌙')">Tired</button>
+        <button class="small-btn" onclick="setMood('Hopeful ✨')">Hopeful</button>
+        <div class="result" id="moodResult">Your feelings matter.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECRET -->
+  <section class="panel" id="secret">
+    <h2 class="section-title">🔐 A Little Secret</h2>
+    <div class="card">
+      <div class="big-emoji">🗝️</div>
+      <h3>Some surprises need a secret word...</h3>
+      <input id="secretInput" placeholder="Enter the secret word">
+      <button class="main-btn" onclick="unlockSecret()">Unlock message</button>
+      <div class="result" id="secretResult">A little surprise is waiting.</div>
+    </div>
+  </section>
+
+  <footer>
+    Made with kindness, creativity and lots of hearts ❤️
+    <br>Love Surprise World
+  </footer>
+
+</main>
 
 <script>
-const MY_NAME="Habby Mwendwa";
-const SECRET_WORD="kk";
+/* CONFIGURATION */
+
+const MY_NAME = "Habby Mwendwa";
+const SECRET_WORD = "kk";
+
+/* BACKGROUND HEARTS */
+
+const heartBackground = document.getElementById("backgroundHearts");
+
+for(let i=0;i<24;i++){
+  const heart=document.createElement("div");
+  heart.className="floating-heart";
+  heart.textContent=["♡","♥","💗","💕","✧"][i%5];
+  heart.style.left=Math.random()*100+"%";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  heart.style.animationDuration=(9+Math.random()*13)+"s";
+  heart.style.animationDelay=(-Math.random()*15)+"s";
+  heartBackground.appendChild(heart);
+}
+
+for(let i=0;i<20;i++){
+  const star=document.createElement("div");
+  star.className="sparkle";
+  star.textContent="✦";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*2+"s";
+  heartBackground.appendChild(star);
+}
+
+/* HEART EFFECT AFTER PRESSES */
+
+document.addEventListener("click",function(event){
+  if(event.target.closest("button")){
+    burstHearts(event.clientX,event.clientY);
+  }
+});
+
+function burstHearts(x,y){
+  const symbols=["💗","💕","💖","💘","♡","✨"];
+  for(let i=0;i<7;i++){
+    const heart=document.createElement("span");
+    heart.className="heart-burst";
+    heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    heart.style.left=x+"px";
+    heart.style.top=y+"px";
+    heart.style.setProperty("--x",(Math.random()*130-65)+"px");
+    heart.style.setProperty("--x2",(Math.random()*190-95)+"px");
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),900);
+  }
+}
+
+function heartBurstAtCenter(){
+  burstHearts(window.innerWidth/2,window.innerHeight/2);
+}
+
+/* ZIPPER */
 
 function openZipper(){
-  const area=document.getElementById("zipArea");
-  area.classList.add("zip-open");
+  document.getElementById("zipArea").classList.add("zip-open");
   document.getElementById("zipButton").disabled=true;
-  document.getElementById("openZipText").classList.add("hidden");
-  setTimeout(()=>document.getElementById("gateFields").classList.add("revealed"),650);
+  setTimeout(()=>{
+    document.getElementById("gateFields").classList.add("revealed");
+  },850);
 }
+
+/* ENTER THE APP */
 
 let currentHer="";
+
 function enterWorld(){
-  const entered=document.getElementById("myName").value.trim();
-  const her=document.getElementById("herName").value.trim();
+  const enteredMyName=document.getElementById("myNameInput").value.trim();
+  const enteredHerName=document.getElementById("herNameInput").value.trim();
   const error=document.getElementById("gateError");
-  if(entered.toLowerCase()!==MY_NAME.toLowerCase()){
-    error.textContent="That is not the name entered for this surprise. Try again 💗";return;
+
+  if(enteredMyName.toLowerCase()!==MY_NAME.toLowerCase()){
+    error.textContent="Please enter the correct first name to continue.";
+    return;
   }
-  if(!her||her.toLowerCase()===MY_NAME.toLowerCase()){
-    error.textContent="Please enter your own name too. 🌷";return;
+
+  if(!enteredHerName){
+    error.textContent="Please enter your name too.";
+    return;
   }
-  currentHer=her;
-  document.getElementById("gate").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-  document.getElementById("welcomeTitle").textContent="Welcome, "+her+" 💖";
-  document.querySelectorAll(".her").forEach(el=>el.textContent=her);
-  renderMemories();renderTimeline();renderWishes();renderKnight();
+
+  if(enteredHerName.toLowerCase()===MY_NAME.toLowerCase()){
+    error.textContent="Please enter a different second name.";
+    return;
+  }
+
+  currentHer=enteredHerName;
+
+  document.getElementById("welcomeTitle").textContent=
+    "Welcome, "+currentHer+" 💗";
+
+  document.getElementById("welcomeText").textContent=
+    "This little world is ready for you, "+currentHer+". Explore, smile and make some lovely memories.";
+
+  document.querySelectorAll(".herName").forEach(el=>el.textContent=currentHer);
+
+  document.getElementById("gate").style.opacity="0";
+  document.getElementById("gate").style.transition="opacity .8s";
+
+  setTimeout(()=>{
+    document.getElementById("gate").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+  },800);
 }
 
-function showPage(id,button){
-  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+/* NAVIGATION */
+
+function showPanel(id,button){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
   button.classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function toggleTheme(){document.body.classList.toggle("light")}
+
+/* DAILY SURPRISE */
 
 const dailyMessages=[
- "May today bring you a fresh reason to smile. 🌷",
- "Your dreams deserve patience and effort. Keep going! ✨",
- "A little kindness can make a big difference. 💗",
- "You are allowed to grow at your own pace. 🌱",
- "There is always something new to discover. 🌈",
- "May your day be filled with peaceful moments. 🌙"
+  "Your kindness can make someone's day brighter. 🌷",
+  "Never stop believing in the beautiful things you can achieve. ✨",
+  "A good conversation can become a beautiful memory. 💬",
+  "You deserve respect, honesty and genuine happiness. 💗",
+  "Little moments can become the memories we treasure most. 🌸",
+  "Keep growing, keep learning and keep smiling. 🌟",
+  "Someone's day may be better because you chose kindness. 💕"
 ];
+
 function dailySurprise(){
   const today=new Date().toDateString();
-  let saved=localStorage.getItem("loveDaily_"+today);
-  if(!saved){
-    saved=dailyMessages[Math.floor(Math.random()*dailyMessages.length)];
-    localStorage.setItem("loveDaily_"+today,saved);
+  const saved=localStorage.getItem("dailySurpriseDate");
+
+  if(saved===today){
+    document.getElementById("dailyResult").textContent=
+      localStorage.getItem("dailySurpriseMessage");
+    return;
   }
-  document.getElementById("dailyResult").textContent=saved;
+
+  const message=dailyMessages[Math.floor(Math.random()*dailyMessages.length)];
+  localStorage.setItem("dailySurpriseDate",today);
+  localStorage.setItem("dailySurpriseMessage",message);
+
+  document.getElementById("dailyResult").textContent=message;
 }
 
-/* QUIZ ENGINE: choose an answer and automatically move forward */
+/* LOVE QUIZ */
+
 const quizQuestions=[
- {q:"Which place would you most like to explore?",a:["A beautiful beach 🏖️","A quiet forest 🌲","A busy city 🌆","A magical mountain 🏔️"]},
- {q:"Choose a perfect free afternoon.",a:["Reading a good book 📚","Listening to music 🎧","Playing a fun game 🎮","Going on an adventure 🚲"]},
- {q:"Which quality matters most in a friendship?",a:["Honesty 💎","Kindness 🌷","Trust 🤝","A good sense of humour 😄"]},
- {q:"Choose a colour for your dream world.",a:["Rose pink 🌸","Lavender 💜","Ocean blue 🌊","Golden sunshine ☀️"]},
- {q:"What would you choose as a special gift?",a:["A handwritten letter 💌","A surprise adventure 🎁","A beautiful memory album 📖","A day full of laughter 🎉"]},
- {q:"Which animal would you love to spend a day with?",a:["A playful dolphin 🐬","A gentle horse 🐴","A colourful parrot 🦜","A fluffy cat 🐈"]},
- {q:"What is one thing you would love to achieve?",a:["Learn something new 📚","Travel somewhere special 🌍","Create something amazing 🎨","Help someone 💗"]},
- {q:"Choose a message for your future self.",a:["Keep believing in yourself ✨","Stay curious 🌱","Be brave and kind 💗","Enjoy every little moment 🌈"]}
+  {
+    q:"What helps two people build trust?",
+    a:["Honesty and keeping promises","Making someone jealous","Keeping important things secret","Always agreeing"],
+    f:"Trust grows when people are honest, reliable and respectful."
+  },
+  {
+    q:"If someone you care about has a difficult day, what could you do?",
+    a:["Listen and ask how you can help","Ignore them","Tell them their feelings do not matter","Make fun of them"],
+    f:"Listening without judging can mean a lot."
+  },
+  {
+    q:"What is a healthy way to handle disagreement?",
+    a:["Talk calmly and listen to each other","Shout until someone gives up","Stop speaking forever","Try to embarrass each other"],
+    f:"Respectful conversations help people understand different views."
+  },
+  {
+    q:"What makes a meaningful memory?",
+    a:["A moment when people genuinely enjoyed being together","A perfect expensive gift","A competition to impress others","A social media post"],
+    f:"Meaningful memories often come from simple, genuine moments."
+  },
+  {
+    q:"What should happen when someone says they need personal space?",
+    a:["Respect their boundary","Keep demanding attention","Get angry","Ignore what they said"],
+    f:"Healthy connections leave room for individual time and boundaries."
+  },
+  {
+    q:"Which is a thoughtful way to show appreciation?",
+    a:["Say thank you and notice their efforts","Expect them to know automatically","Only speak when you need something","Compare them with others"],
+    f:"Appreciation is often shown through small, sincere actions."
+  },
+  {
+    q:"What is important when making plans together?",
+    a:["Both people get to share their ideas","One person decides everything","Nobody communicates","Plans must always be expensive"],
+    f:"Good plans consider both people's interests and comfort."
+  },
+  {
+    q:"If a message is misunderstood, what is a good next step?",
+    a:["Ask what they meant and explain calmly","Assume the worst","Spread the misunderstanding","Refuse to communicate"],
+    f:"Asking questions can prevent unnecessary misunderstandings."
+  },
+  {
+    q:"What should a healthy relationship feel like?",
+    a:["Safe, respectful and supportive","Scary and controlling","Full of constant pressure","Like you cannot be yourself"],
+    f:"A healthy connection should allow both people to be themselves."
+  },
+  {
+    q:"What is one way to keep a connection meaningful?",
+    a:["Make time to communicate and appreciate each other","Never listen","Take each other for granted","Avoid honest conversations"],
+    f:"Care is strengthened through consistent, thoughtful actions."
+  }
 ];
-let quizIndex=0,quizAnswers=[];
-function startQuiz(){
-  quizIndex=0;quizAnswers=[];
-  document.getElementById("quizStart").classList.add("hidden");
-  document.getElementById("quizFinished").classList.add("hidden");
-  document.getElementById("quizArea").classList.remove("hidden");
+
+let quizIndex=0;
+let quizAnswered=false;
+
+function renderQuiz(){
+  const q=quizQuestions[quizIndex];
+  document.getElementById("quizCount").textContent=
+    "Question "+(quizIndex+1)+" of "+quizQuestions.length;
+  document.getElementById("quizQuestion").textContent=q.q;
+  document.getElementById("quizProgress").style.width=
+    (quizIndex/quizQuestions.length*100)+"%";
+
+  const choices=document.getElementById("quizChoices");
+  choices.innerHTML="";
+
+  q.a.forEach(answer=>{
+    const button=document.createElement("button");
+    button.className="choice";
+    button.textContent=answer;
+    button.onclick=()=>{
+      if(quizAnswered)return;
+      quizAnswered=true;
+      choices.querySelectorAll("button").forEach(b=>b.disabled=true);
+      button.style.background="rgba(255,105,170,.35)";
+      document.getElementById("quizFeedback").textContent=q.f;
+      document.getElementById("nextQuestion").disabled=false;
+      document.getElementById("quizProgress").style.width=
+        ((quizIndex+1)/quizQuestions.length*100)+"%";
+    };
+    choices.appendChild(button);
+  });
+
+  quizAnswered=false;
+  document.getElementById("quizFeedback").textContent=
+    "Choose the answer that feels most like you.";
+  document.getElementById("nextQuestion").disabled=true;
+  document.getElementById("nextQuestion").textContent=
+    quizIndex===quizQuestions.length-1?"Finish quiz ✨":"Next question →";
+}
+
+function nextQuiz(){
+  if(!quizAnswered)return;
+
+  if(quizIndex<quizQuestions.length-1){
+    quizIndex++;
+    renderQuiz();
+  }else{
+    document.getElementById("quizQuestion").textContent="You completed the quiz! 💗";
+    document.getElementById("quizChoices").innerHTML="";
+    document.getElementById("quizFeedback").textContent=
+      "Great job, "+currentHer+"! Remember, good connections grow through communication, respect and kindness.";
+    document.getElementById("nextQuestion").disabled=true;
+    document.getElementById("quizProgress").style.width="100%";
+  }
+}
+
+function restartQuiz(){
+  quizIndex=0;
   renderQuiz();
 }
-function renderQuiz(){
-  const item=quizQuestions[quizIndex];
-  document.getElementById("quizCounter").textContent=
-    "Question "+(quizIndex+1)+" of "+quizQuestions.length;
-  document.getElementById("quizBar").style.width=
-    (quizIndex/quizQuestions.length*100)+"%";
-  document.getElementById("quizQuestion").textContent=item.q;
-  document.getElementById("quizFeedback").textContent="Choose one answer to continue.";
-  const box=document.getElementById("quizOptions");box.innerHTML="";
-  item.a.forEach((answer,index)=>{
-    const btn=document.createElement("button");
-    btn.className="quiz-option";
-    btn.textContent=answer;
-    btn.onclick=()=>chooseAnswer(index,btn);
-    box.append(btn);
-  });
-}
-function chooseAnswer(index,button){
-  const buttons=document.querySelectorAll(".quiz-option");
-  buttons.forEach(b=>b.disabled=true);
-  button.classList.add("selected");
-  quizAnswers.push(index);
-  document.getElementById("quizFeedback").textContent="Answer saved! Moving to your next question... 💗";
-  setTimeout(()=>{
-    quizIndex++;
-    if(quizIndex<quizQuestions.length){renderQuiz();}
-    else{finishQuiz();}
-  },650);
-}
-function finishQuiz(){
-  document.getElementById("quizArea").classList.add("hidden");
-  document.getElementById("quizFinished").classList.remove("hidden");
-  document.getElementById("quizCounter").textContent="Adventure completed!";
-  document.getElementById("quizBar").style.width="100%";
-  const name=currentHer||"Wonderful explorer";
-  document.getElementById("quizFinal").textContent=
-    "Well done, "+name+"! You completed all "+quizQuestions.length+
-    " questions. Your choices make this adventure uniquely yours. Keep exploring and keep being curious! 🌷";
-}
-function restartQuiz(){startQuiz()}
 
-/* LOCAL MEMORY STORAGE */
-function getList(key){
+renderQuiz();
+
+/* MEMORY JAR */
+
+function getSaved(key){
   try{return JSON.parse(localStorage.getItem(key)||"[]")}
-  catch(e){return []}
+  catch{return []}
 }
-function saveList(key,list){localStorage.setItem(key,JSON.stringify(list))}
 
 function saveMemory(){
-  const input=document.getElementById("memoryInput"),value=input.value.trim();
-  if(!value)return alert("Write a memory first. 💗");
-  const list=getList("loveMemories");
-  list.unshift({text:value,date:new Date().toLocaleDateString()});
-  saveList("loveMemories",list);input.value="";renderMemories();
+  const input=document.getElementById("memoryInput");
+  const value=input.value.trim();
+  if(!value)return alert("Write a memory first!");
+
+  const memories=getSaved("loveMemories");
+  memories.unshift({text:value,date:new Date().toLocaleDateString()});
+  localStorage.setItem("loveMemories",JSON.stringify(memories));
+  input.value="";
+  renderMemories();
 }
+
 function renderMemories(){
-  const container=document.getElementById("memoryList");container.innerHTML="";
-  getList("loveMemories").forEach((m,i)=>{
-    const div=document.createElement("div");div.className="item";
-    const text=document.createElement("span");text.textContent="💗 "+m.text+" — "+m.date;
-    const btn=document.createElement("button");btn.textContent="Delete";
-    btn.onclick=()=>{const a=getList("loveMemories");a.splice(i,1);saveList("loveMemories",a);renderMemories()};
-    div.append(text,btn);container.append(div);
+  const list=document.getElementById("memoryList");
+  list.innerHTML="";
+  getSaved("loveMemories").forEach((memory,index)=>{
+    const item=document.createElement("div");
+    item.className="item";
+    const text=document.createElement("p");
+    text.textContent="💗 "+memory.text;
+    const date=document.createElement("small");
+    date.textContent=memory.date;
+    const remove=document.createElement("button");
+    remove.className="small-btn";
+    remove.textContent="Delete";
+    remove.onclick=()=>{
+      const data=getSaved("loveMemories");
+      data.splice(index,1);
+      localStorage.setItem("loveMemories",JSON.stringify(data));
+      renderMemories();
+    };
+    item.append(text,date,remove);
+    list.appendChild(item);
   });
 }
 
-function addTimeline(){
-  const date=document.getElementById("eventDate").value;
-  const title=document.getElementById("eventTitle").value.trim();
-  const note=document.getElementById("eventNote").value.trim();
-  if(!date||!title)return alert("Please add a date and title.");
-  const list=getList("loveTimeline");list.push({date,title,note});
-  list.sort((a,b)=>a.date.localeCompare(b.date));
-  saveList("loveTimeline",list);
-  document.getElementById("eventTitle").value="";
-  document.getElementById("eventNote").value="";renderTimeline();
+/* TIMELINE */
+
+function saveTimeline(){
+  const date=document.getElementById("timelineDate").value;
+  const title=document.getElementById("timelineTitle").value.trim();
+  const description=document.getElementById("timelineDescription").value.trim();
+
+  if(!date||!title||!description){
+    alert("Please fill in the date, title and description.");
+    return;
+  }
+
+  const entries=getSaved("loveTimeline");
+  entries.push({date,title,description});
+  entries.sort((a,b)=>a.date.localeCompare(b.date));
+  localStorage.setItem("loveTimeline",JSON.stringify(entries));
+
+  document.getElementById("timelineTitle").value="";
+  document.getElementById("timelineDescription").value="";
+  renderTimeline();
 }
+
 function renderTimeline(){
-  const container=document.getElementById("timelineList");container.innerHTML="";
-  getList("loveTimeline").forEach((item,i)=>{
-    const div=document.createElement("div");div.className="item";
-    const content=document.createElement("div");
-    const title=document.createElement("strong");title.textContent="🌹 "+item.title;
-    const date=document.createElement("p");date.textContent=item.date+" — "+item.note;
-    content.append(title,date);
-    const btn=document.createElement("button");btn.textContent="Delete";
-    btn.onclick=()=>{const a=getList("loveTimeline");a.splice(i,1);saveList("loveTimeline",a);renderTimeline()};
-    div.append(content,btn);container.append(div);
+  const list=document.getElementById("timelineList");
+  list.innerHTML="";
+  getSaved("loveTimeline").forEach((entry,index)=>{
+    const item=document.createElement("div");
+    item.className="item";
+    const heading=document.createElement("h3");
+    heading.textContent="🌷 "+entry.title;
+    const date=document.createElement("small");
+    date.textContent=entry.date;
+    const description=document.createElement("p");
+    description.textContent=entry.description;
+    const remove=document.createElement("button");
+    remove.className="small-btn";
+    remove.textContent="Delete";
+    remove.onclick=()=>{
+      const entries=getSaved("loveTimeline");
+      entries.splice(index,1);
+      localStorage.setItem("loveTimeline",JSON.stringify(entries));
+      renderTimeline();
+    };
+    item.append(heading,date,description,remove);
+    list.appendChild(item);
   });
 }
+
+/* GIFTS */
 
 const gifts=[
- ["A pocket full of sunshine for your day ☀️","A reminder that small joys count 🌼","May laughter find you today 😄"],
- ["You deserve kindness, including from yourself 💗","Your voice and ideas matter 🌷","Keep being thoughtful and brave ✨"],
- ["May your goals grow into beautiful achievements 🌟","Keep believing in what you can learn 📚","Your next chapter can be wonderful 📖"]
+  "🌟 Your gift: A reminder that your dreams are worth working for.",
+  "🌷 Your gift: May you always find people who appreciate your kindness.",
+  "💌 Your gift: Today is another chance to create a beautiful memory."
 ];
-function openGift(index,element){
-  document.getElementById("gift"+index).textContent=
-    gifts[index][Math.floor(Math.random()*gifts[index].length)];
-  element.classList.remove("open");void element.offsetWidth;element.classList.add("open");
+
+function openGift(index){
+  document.getElementById("giftResult").textContent=gifts[index];
 }
 
-function addWish(){
-  const input=document.getElementById("wishInput"),value=input.value.trim();
-  if(!value)return alert("Write a wish first. ⭐");
-  const list=getList("loveWishes");
-  list.unshift({text:value,date:new Date().toLocaleDateString()});
-  saveList("loveWishes",list);input.value="";renderWishes();
+/* WISHES */
+
+function saveWish(){
+  const input=document.getElementById("wishInput");
+  const value=input.value.trim();
+  if(!value)return alert("Write a wish first!");
+
+  const wishes=getSaved("loveWishes");
+  wishes.unshift(value);
+  localStorage.setItem("loveWishes",JSON.stringify(wishes));
+  input.value="";
+  renderWishes();
 }
+
 function renderWishes(){
-  const container=document.getElementById("wishList");container.innerHTML="";
-  getList("loveWishes").forEach((w,i)=>{
-    const div=document.createElement("div");div.className="item";
-    const content=document.createElement("span");content.textContent="⭐ "+w.text+" — "+w.date;
-    const btn=document.createElement("button");btn.textContent="Delete";
-    btn.onclick=()=>{const a=getList("loveWishes");a.splice(i,1);saveList("loveWishes",a);renderWishes()};
-    div.append(content,btn);container.append(div);
+  const list=document.getElementById("wishList");
+  list.innerHTML="";
+  getSaved("loveWishes").forEach((wish,index)=>{
+    const item=document.createElement("div");
+    item.className="item";
+    const text=document.createElement("p");
+    text.textContent="⭐ "+wish;
+    const remove=document.createElement("button");
+    remove.className="small-btn";
+    remove.textContent="Delete";
+    remove.onclick=()=>{
+      const wishes=getSaved("loveWishes");
+      wishes.splice(index,1);
+      localStorage.setItem("loveWishes",JSON.stringify(wishes));
+      renderWishes();
+    };
+    item.append(text,remove);
+    list.appendChild(item);
   });
 }
 
-const smiles=[
- "You have the chance to make today a little brighter. ☀️",
- "Your progress matters, even when it feels small. 🌱",
- "You deserve moments of rest and happiness. 🌷",
- "The world is full of things you have not discovered yet. 🌍",
- "Your creativity can take you somewhere amazing. ✨",
- "Keep learning, growing and being yourself. 🌈"
+/* FUN CORNER */
+
+const kindnessMessages=[
+  "A kind word can brighten an ordinary day. 🌷",
+  "Remember to appreciate the little things. 💗",
+  "You can be proud of how far you have come. 🌟",
+  "Listening is one of the most thoughtful gifts. 💬",
+  "Your dreams deserve patience and effort. ✨",
+  "A little encouragement can mean a lot. 🌸"
 ];
-function smileMessage(){
-  document.getElementById("smileResult").textContent=
-    smiles[Math.floor(Math.random()*smiles.length)];
+
+function kindness(){
+  document.getElementById("kindnessText").textContent=
+    kindnessMessages[Math.floor(Math.random()*kindnessMessages.length)];
 }
+
+const starters=[
+  "What is one place you would love to visit?",
+  "What song always improves your mood?",
+  "What is a memory that makes you laugh?",
+  "What is one dream you hope to achieve?",
+  "What small thing makes your day better?",
+  "What new skill would you like to learn?",
+  "What does a perfect relaxing day look like?"
+];
+
+function conversationStarter(){
+  document.getElementById("starterText").textContent=
+    starters[Math.floor(Math.random()*starters.length)];
+}
+
 function setMood(mood){
   document.getElementById("moodResult").textContent=
-    "Today you are feeling: "+mood+" Remember to be kind to yourself. 💗";
+    "Your mood today: "+mood+" Remember to be kind to yourself. 💗";
 }
 
 /* HEART TAP GAME */
-let heartCount=0,heartActive=false,heartEnd=null;
+
+let score=0;
+let timeLeft=10;
+let gameRunning=false;
+let gameInterval=null;
+
 function startHeartGame(){
-  clearTimeout(heartEnd);heartCount=0;heartActive=true;
-  document.getElementById("heartScore").textContent=heartCount;
-  document.getElementById("heartStatus").textContent="Go! You have 10 seconds!";
-  heartEnd=setTimeout(()=>{
-    heartActive=false;
-    document.getElementById("heartStatus").textContent=
-      "Time is up! You tapped "+heartCount+" times. Great fun! 💗";
-  },10000);
-}
-function tapHeart(){
-  if(!heartActive)return;
-  heartCount++;document.getElementById("heartScore").textContent=heartCount;
+  if(gameRunning)return;
+  score=0;
+  timeLeft=10;
+  gameRunning=true;
+  document.getElementById("heartScore").textContent=score;
+  document.getElementById("heartTimer").textContent="10 seconds remaining";
+
+  gameInterval=setInterval(()=>{
+    timeLeft--;
+    document.getElementById("heartTimer").textContent=
+      timeLeft+" seconds remaining";
+
+    if(timeLeft<=0){
+      clearInterval(gameInterval);
+      gameRunning=false;
+      document.getElementById("heartTimer").textContent=
+        "Time is up! Your score: "+score+" 💗";
+    }
+  },1000);
 }
 
-/* MINI KNIGHT PUZZLE */
-let knightPosition=1;
-function renderKnight(){
-  const board=document.getElementById("knightBoard");board.innerHTML="";
-  for(let i=0;i<16;i++){
-    const btn=document.createElement("button");btn.className="square";
-    btn.textContent=i===knightPosition?"♞":i===10?"★":"";
-    btn.onclick=()=>moveKnight(i);board.append(btn);
-  }
-}
-function moveKnight(target){
-  const row=Math.floor(knightPosition/4),col=knightPosition%4;
-  const tr=Math.floor(target/4),tc=target%4;
-  if((Math.abs(row-tr)===2&&Math.abs(col-tc)===1)||
-     (Math.abs(row-tr)===1&&Math.abs(col-tc)===2)){
-    knightPosition=target;renderKnight();
-    document.getElementById("knightStatus").textContent=
-      target===10?"Puzzle complete! You found the star! ⭐":"Nice move! Keep going.";
-  }else{
-    document.getElementById("knightStatus").textContent=
-      "That square is not a knight move. Try another one!";
-  }
-}
-function resetKnight(){
-  knightPosition=1;renderKnight();
-  document.getElementById("knightStatus").textContent="Find the destination square!";
+function tapHeart(){
+  if(!gameRunning)return;
+  score++;
+  document.getElementById("heartScore").textContent=score;
 }
 
 /* SECRET WORD */
+
 function unlockSecret(){
   const word=document.getElementById("secretInput").value.trim().toLowerCase();
   const result=document.getElementById("secretResult");
+
   if(word===SECRET_WORD){
-    result.textContent="💌 "+currentHer+
-      ", may you always remember that you deserve respect, kindness, laughter and the freedom to follow your dreams. Keep shining! 🌟 — Habby";
+    result.textContent=
+      "💗 Secret unlocked! "+currentHer+", keep smiling, keep dreaming and never forget that kindness makes the world more beautiful. ✨";
   }else{
-    result.textContent="Not quite! Try the special word again. 💗";
+    result.textContent="Not quite! Try another word. 🔐";
   }
 }
-document.getElementById("secretInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter")unlockSecret();
-});
 
-/* FLOATING DECORATIONS */
-function makeHeart(){
-  const heart=document.createElement("span");
-  heart.className="float-heart";
-  heart.textContent=["💗","💕","✨","🌸"][Math.floor(Math.random()*4)];
-  heart.style.left=Math.random()*100+"%";
-  heart.style.fontSize=(14+Math.random()*22)+"px";
-  const duration=5+Math.random()*6;
-  heart.style.animationDuration=duration+"s";
-  document.getElementById("floating").append(heart);
-  setTimeout(()=>heart.remove(),duration*1000);
+/* THEME MOOD */
+
+let softTheme=false;
+
+function toggleTheme(){
+  softTheme=!softTheme;
+
+  if(softTheme){
+    document.body.style.background=
+      "radial-gradient(circle at 15% 15%,#a64f91,transparent 40%),linear-gradient(135deg,#57244e,#9a477a,#49316f)";
+  }else{
+    document.body.style.background=
+      "radial-gradient(circle at 15% 15%,#783d83 0,transparent 35%),radial-gradient(circle at 85% 20%,#bd477f 0,transparent 35%),radial-gradient(circle at 50% 90%,#44316e 0,transparent 45%),linear-gradient(135deg,#180e32,#35143f,#541b45)";
+  }
 }
-setInterval(makeHeart,800);
 
-document.getElementById("myName").addEventListener("keydown",e=>{
-  if(e.key==="Enter")enterWorld();
-});
-document.getElementById("herName").addEventListener("keydown",e=>{
-  if(e.key==="Enter")enterWorld();
-});
+/* LOAD SAVED CONTENT */
+
+renderMemories();
+renderTimeline();
+renderWishes();
 </script>
+
 </body>
 </html>
