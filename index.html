@@ -13,7 +13,6 @@
   --pink:#ff6fae;
   --rose:#ff477e;
   --purple:#9b70ff;
-  --lavender:#e7d9ff;
   --glass:rgba(255,255,255,.12);
   --text:#fff8fc;
   --muted:#f4ddec;
@@ -36,14 +35,11 @@ body{
 
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-
-h1,h2,h3{
-  font-family:'Playfair Display',serif;
-}
-
 .hidden{display:none!important}
 
-/* BACKGROUND DECORATION */
+h1,h2,h3{font-family:'Playfair Display',serif}
+
+/* BACKGROUND */
 
 #backgroundHearts{
   position:fixed;
@@ -69,7 +65,7 @@ h1,h2,h3{
 
 .sparkle{
   position:absolute;
-  color:#fff;
+  color:white;
   animation:twinkle 2s infinite alternate;
 }
 
@@ -78,11 +74,11 @@ h1,h2,h3{
   to{opacity:1;transform:scale(1.3)}
 }
 
-/* HEART BURST */
+/* HEART EXPLOSION */
 
 .heart-burst{
   position:fixed;
-  z-index:9999;
+  z-index:99999;
   pointer-events:none;
   font-size:23px;
   animation:heartJump .85s ease-out forwards;
@@ -99,10 +95,11 @@ h1,h2,h3{
 #gate{
   position:fixed;
   inset:0;
-  z-index:1000;
   width:100%;
   height:100vh;
-  min-height:100svh;
+  height:100dvh;
+  min-height:100%;
+  z-index:10000;
   overflow:hidden;
   display:grid;
   place-items:center;
@@ -135,33 +132,29 @@ h1,h2,h3{
   width:100%;
   height:100%;
   display:flex;
-  z-index:2;
+  z-index:10;
+  pointer-events:auto;
 }
 
 .zip-left,.zip-right{
   width:50%;
   height:100%;
+  flex:0 0 50%;
   position:relative;
   background:
     radial-gradient(circle at 50% 50%,rgba(255,255,255,.13),transparent 55%),
     linear-gradient(145deg,#ff72b4,#8f3f91,#48245e);
-  transition:transform 1.35s cubic-bezier(.7,0,.2,1);
-  border:1px solid rgba(255,255,255,.16);
+  transition:transform 1.3s cubic-bezier(.7,0,.2,1);
 }
 
-.zip-left{
-  border-right:1px solid rgba(255,255,255,.4);
-}
-
-.zip-right{
-  border-left:1px solid rgba(255,255,255,.4);
-}
+.zip-left{border-right:1px solid rgba(255,255,255,.5)}
+.zip-right{border-left:1px solid rgba(255,255,255,.5)}
 
 .zip-left:after,.zip-right:after{
   content:"";
   position:absolute;
   inset:15px;
-  border:1px solid rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.25);
   border-radius:25px;
 }
 
@@ -171,41 +164,52 @@ h1,h2,h3{
   top:50%;
   transform:translate(-50%,-50%);
   font-size:clamp(55px,12vw,110px);
-  z-index:4;
+  z-index:12;
   filter:drop-shadow(0 0 25px #ff9acb);
-  transition:1s;
+  transition:opacity .5s,transform .8s;
+  pointer-events:none;
 }
 
 .zip-button{
   position:absolute;
   left:50%;
-  top:calc(50% + 95px);
+  top:calc(50% + 100px);
   transform:translateX(-50%);
-  z-index:6;
+  z-index:13;
   border:2px solid white;
-  background:rgba(255,255,255,.18);
+  background:rgba(255,255,255,.2);
   color:white;
   padding:15px 27px;
   border-radius:40px;
-  backdrop-filter:blur(10px);
   font-weight:700;
   box-shadow:0 0 25px rgba(255,120,190,.5);
+  white-space:nowrap;
 }
 
-.zip-button:hover{background:rgba(255,255,255,.3)}
+.zip-button:hover{background:rgba(255,255,255,.35)}
 
-.zip-open .zip-left{transform:translateX(-105%)}
-.zip-open .zip-right{transform:translateX(105%)}
-.zip-open .zip-center{opacity:0;transform:translate(-50%,-50%) scale(2)}
-.zip-open .zip-button{opacity:0;pointer-events:none}
+.zip-open .zip-left{transform:translateX(-100%)}
+.zip-open .zip-right{transform:translateX(100%)}
+
+.zip-open .zip-center{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(2);
+}
+
+.zip-open .zip-button{
+  opacity:0;
+  pointer-events:none;
+}
 
 .gate-fields{
   display:none;
   margin-top:25px;
-  animation:appear .8s ease;
 }
 
-.gate-fields.revealed{display:block}
+.gate-fields.revealed{
+  display:block;
+  animation:appear .8s ease;
+}
 
 @keyframes appear{
   from{opacity:0;transform:translateY(20px)}
@@ -225,7 +229,7 @@ h1,h2,h3{
 
 .gate-fields input::placeholder{color:#f8d9eb}
 
-/* GENERAL APP */
+/* MAIN APP */
 
 #app{
   position:relative;
@@ -386,7 +390,7 @@ textarea{resize:vertical;min-height:100px}
   line-height:1.6;
 }
 
-.item button{margin-left:8px}
+.item button{margin:8px 5px 0 0}
 
 .progress{
   height:9px;
@@ -440,7 +444,9 @@ footer{
 <div id="backgroundHearts"></div>
 
 <!-- FULL SCREEN ZIPPER ENTRANCE -->
+
 <section id="gate">
+
   <div class="gate-content">
     <div class="big-emoji">💌</div>
     <h1>Love Surprise World</h1>
@@ -449,9 +455,14 @@ footer{
     <div class="gate-fields" id="gateFields">
       <h2>Before we begin... 💗</h2>
       <p>Enter the names to personalize this little experience.</p>
+
       <input id="myNameInput" placeholder="Enter Habby's name">
       <input id="herNameInput" placeholder="Enter your name">
-      <button class="main-btn" onclick="enterWorld()">Enter Our Little World ❤️</button>
+
+      <button class="main-btn" onclick="enterWorld()">
+        Enter Our Little World ❤️
+      </button>
+
       <p id="gateError" style="margin-top:10px"></p>
     </div>
   </div>
@@ -460,11 +471,16 @@ footer{
     <div class="zip-left"></div>
     <div class="zip-right"></div>
     <div class="zip-center">💗</div>
-    <button class="zip-button" id="zipButton" onclick="openZipper()">OPEN OUR WORLD ✨</button>
+
+    <button class="zip-button" id="zipButton" onclick="openZipper()">
+      OPEN OUR WORLD ✨
+    </button>
   </div>
+
 </section>
 
 <!-- MAIN APP -->
+
 <main id="app" class="hidden">
 
   <header class="topbar">
@@ -485,6 +501,7 @@ footer{
   </nav>
 
   <!-- HOME -->
+
   <section class="panel active" id="home">
     <div class="hero">
       <div>
@@ -517,6 +534,7 @@ footer{
   </section>
 
   <!-- QUIZ -->
+
   <section class="panel" id="quiz">
     <h2 class="section-title">💞 The Understanding Quiz</h2>
     <div class="card">
@@ -532,6 +550,7 @@ footer{
   </section>
 
   <!-- LETTER -->
+
   <section class="panel" id="letter">
     <h2 class="section-title">💌 A little letter</h2>
     <div class="card">
@@ -555,6 +574,7 @@ footer{
   </section>
 
   <!-- MEMORIES -->
+
   <section class="panel" id="memories">
     <h2 class="section-title">📸 The Memory Jar</h2>
     <div class="card">
@@ -566,6 +586,7 @@ footer{
   </section>
 
   <!-- TIMELINE -->
+
   <section class="panel" id="timeline">
     <h2 class="section-title">🕰️ Our Little Timeline</h2>
     <div class="card">
@@ -579,6 +600,7 @@ footer{
   </section>
 
   <!-- GIFTS -->
+
   <section class="panel" id="gifts">
     <h2 class="section-title">🎁 Mystery Gift Boxes</h2>
     <p style="color:var(--muted)">Choose a box. You never know which little surprise is inside!</p>
@@ -603,6 +625,7 @@ footer{
   </section>
 
   <!-- WISHES -->
+
   <section class="panel" id="wishes">
     <h2 class="section-title">⭐ The Wishes Garden</h2>
     <div class="card">
@@ -614,21 +637,25 @@ footer{
   </section>
 
   <!-- FUN -->
+
   <section class="panel" id="fun">
     <h2 class="section-title">🎮 The Fun Corner</h2>
     <div class="card-grid">
+
       <div class="card">
         <div class="big-emoji">🌸</div>
         <h3>Random Kindness</h3>
         <p id="kindnessText">Tap for a thoughtful reminder.</p>
         <button class="main-btn" onclick="kindness()">Surprise me</button>
       </div>
+
       <div class="card">
         <div class="big-emoji">🎲</div>
         <h3>Conversation Starter</h3>
         <p id="starterText">Find something interesting to talk about.</p>
         <button class="main-btn" onclick="conversationStarter()">Pick a question</button>
       </div>
+
       <div class="card">
         <div class="big-emoji">💗</div>
         <h3>Heart Tap Challenge</h3>
@@ -638,6 +665,7 @@ footer{
         <button class="main-btn" onclick="startHeartGame()">Start game</button>
         <button class="main-btn" onclick="tapHeart()">TAP 💗</button>
       </div>
+
       <div class="card">
         <div class="big-emoji">😊</div>
         <h3>Mood Corner</h3>
@@ -648,10 +676,12 @@ footer{
         <button class="small-btn" onclick="setMood('Hopeful ✨')">Hopeful</button>
         <div class="result" id="moodResult">Your feelings matter.</div>
       </div>
+
     </div>
   </section>
 
   <!-- SECRET -->
+
   <section class="panel" id="secret">
     <h2 class="section-title">🔐 A Little Secret</h2>
     <div class="card">
@@ -671,10 +701,13 @@ footer{
 </main>
 
 <script>
+
 /* CONFIGURATION */
 
 const MY_NAME = "Habby Mwendwa";
 const SECRET_WORD = "kk";
+
+let currentHer = "";
 
 /* BACKGROUND HEARTS */
 
@@ -701,16 +734,11 @@ for(let i=0;i<20;i++){
   heartBackground.appendChild(star);
 }
 
-/* HEART EFFECT AFTER PRESSES */
-
-document.addEventListener("click",function(event){
-  if(event.target.closest("button")){
-    burstHearts(event.clientX,event.clientY);
-  }
-});
+/* HEART EFFECT */
 
 function burstHearts(x,y){
   const symbols=["💗","💕","💖","💘","♡","✨"];
+
   for(let i=0;i<7;i++){
     const heart=document.createElement("span");
     heart.className="heart-burst";
@@ -724,23 +752,39 @@ function burstHearts(x,y){
   }
 }
 
+document.addEventListener("click",function(event){
+  if(event.target.closest("button")){
+    burstHearts(event.clientX,event.clientY);
+  }
+});
+
 function heartBurstAtCenter(){
   burstHearts(window.innerWidth/2,window.innerHeight/2);
 }
 
 /* ZIPPER */
 
+let zipperOpened=false;
+
 function openZipper(){
-  document.getElementById("zipArea").classList.add("zip-open");
-  document.getElementById("zipButton").disabled=true;
+  if(zipperOpened)return;
+
+  zipperOpened=true;
+
+  const area=document.getElementById("zipArea");
+  const button=document.getElementById("zipButton");
+  const fields=document.getElementById("gateFields");
+
+  button.disabled=true;
+  area.classList.add("zip-open");
+
   setTimeout(()=>{
-    document.getElementById("gateFields").classList.add("revealed");
-  },850);
+    fields.classList.add("revealed");
+    document.getElementById("myNameInput").focus();
+  },1350);
 }
 
-/* ENTER THE APP */
-
-let currentHer="";
+/* ENTER WORLD */
 
 function enterWorld(){
   const enteredMyName=document.getElementById("myNameInput").value.trim();
@@ -770,26 +814,35 @@ function enterWorld(){
   document.getElementById("welcomeText").textContent=
     "This little world is ready for you, "+currentHer+". Explore, smile and make some lovely memories.";
 
-  document.querySelectorAll(".herName").forEach(el=>el.textContent=currentHer);
+  document.querySelectorAll(".herName").forEach(el=>{
+    el.textContent=currentHer;
+  });
 
-  document.getElementById("gate").style.opacity="0";
-  document.getElementById("gate").style.transition="opacity .8s";
+  const gate=document.getElementById("gate");
+  gate.style.transition="opacity .8s";
+  gate.style.opacity="0";
 
   setTimeout(()=>{
-    document.getElementById("gate").classList.add("hidden");
+    gate.classList.add("hidden");
     document.getElementById("app").classList.remove("hidden");
+    window.scrollTo(0,0);
   },800);
 }
 
 /* NAVIGATION */
 
 function showPanel(id,button){
-  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(panel=>{
+    panel.classList.remove("active");
+  });
+
   document.getElementById(id).classList.add("active");
 
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(btn=>{
+    btn.classList.remove("active");
+  });
 
+  button.classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -815,7 +868,10 @@ function dailySurprise(){
     return;
   }
 
-  const message=dailyMessages[Math.floor(Math.random()*dailyMessages.length)];
+  const message=dailyMessages[
+    Math.floor(Math.random()*dailyMessages.length)
+  ];
+
   localStorage.setItem("dailySurpriseDate",today);
   localStorage.setItem("dailySurpriseMessage",message);
 
@@ -851,7 +907,7 @@ const quizQuestions=[
     f:"Healthy connections leave room for individual time and boundaries."
   },
   {
-    q:"Which is a thoughtful way to show appreciation?",
+    q:"What is a thoughtful way to show appreciation?",
     a:["Say thank you and notice their efforts","Expect them to know automatically","Only speak when you need something","Compare them with others"],
     f:"Appreciation is often shown through small, sincere actions."
   },
@@ -882,9 +938,12 @@ let quizAnswered=false;
 
 function renderQuiz(){
   const q=quizQuestions[quizIndex];
+
   document.getElementById("quizCount").textContent=
     "Question "+(quizIndex+1)+" of "+quizQuestions.length;
+
   document.getElementById("quizQuestion").textContent=q.q;
+
   document.getElementById("quizProgress").style.width=
     (quizIndex/quizQuestions.length*100)+"%";
 
@@ -895,23 +954,35 @@ function renderQuiz(){
     const button=document.createElement("button");
     button.className="choice";
     button.textContent=answer;
+
     button.onclick=()=>{
       if(quizAnswered)return;
+
       quizAnswered=true;
-      choices.querySelectorAll("button").forEach(b=>b.disabled=true);
+
+      choices.querySelectorAll("button").forEach(b=>{
+        b.disabled=true;
+      });
+
       button.style.background="rgba(255,105,170,.35)";
+
       document.getElementById("quizFeedback").textContent=q.f;
       document.getElementById("nextQuestion").disabled=false;
+
       document.getElementById("quizProgress").style.width=
         ((quizIndex+1)/quizQuestions.length*100)+"%";
     };
+
     choices.appendChild(button);
   });
 
   quizAnswered=false;
+
   document.getElementById("quizFeedback").textContent=
     "Choose the answer that feels most like you.";
+
   document.getElementById("nextQuestion").disabled=true;
+
   document.getElementById("nextQuestion").textContent=
     quizIndex===quizQuestions.length-1?"Finish quiz ✨":"Next question →";
 }
@@ -923,10 +994,14 @@ function nextQuiz(){
     quizIndex++;
     renderQuiz();
   }else{
-    document.getElementById("quizQuestion").textContent="You completed the quiz! 💗";
+    document.getElementById("quizQuestion").textContent=
+      "You completed the quiz! 💗";
+
     document.getElementById("quizChoices").innerHTML="";
+
     document.getElementById("quizFeedback").textContent=
       "Great job, "+currentHer+"! Remember, good connections grow through communication, respect and kindness.";
+
     document.getElementById("nextQuestion").disabled=true;
     document.getElementById("quizProgress").style.width="100%";
   }
@@ -939,20 +1014,34 @@ function restartQuiz(){
 
 renderQuiz();
 
-/* MEMORY JAR */
+/* SAVED DATA HELPER */
 
 function getSaved(key){
-  try{return JSON.parse(localStorage.getItem(key)||"[]")}
-  catch{return []}
+  try{
+    return JSON.parse(localStorage.getItem(key)||"[]");
+  }catch(error){
+    return [];
+  }
 }
+
+/* MEMORY JAR */
 
 function saveMemory(){
   const input=document.getElementById("memoryInput");
   const value=input.value.trim();
-  if(!value)return alert("Write a memory first!");
+
+  if(!value){
+    alert("Write a memory first!");
+    return;
+  }
 
   const memories=getSaved("loveMemories");
-  memories.unshift({text:value,date:new Date().toLocaleDateString()});
+
+  memories.unshift({
+    text:value,
+    date:new Date().toLocaleDateString()
+  });
+
   localStorage.setItem("loveMemories",JSON.stringify(memories));
   input.value="";
   renderMemories();
@@ -961,22 +1050,28 @@ function saveMemory(){
 function renderMemories(){
   const list=document.getElementById("memoryList");
   list.innerHTML="";
+
   getSaved("loveMemories").forEach((memory,index)=>{
     const item=document.createElement("div");
     item.className="item";
+
     const text=document.createElement("p");
     text.textContent="💗 "+memory.text;
+
     const date=document.createElement("small");
     date.textContent=memory.date;
+
     const remove=document.createElement("button");
     remove.className="small-btn";
     remove.textContent="Delete";
+
     remove.onclick=()=>{
       const data=getSaved("loveMemories");
       data.splice(index,1);
       localStorage.setItem("loveMemories",JSON.stringify(data));
       renderMemories();
     };
+
     item.append(text,date,remove);
     list.appendChild(item);
   });
@@ -995,36 +1090,46 @@ function saveTimeline(){
   }
 
   const entries=getSaved("loveTimeline");
+
   entries.push({date,title,description});
   entries.sort((a,b)=>a.date.localeCompare(b.date));
+
   localStorage.setItem("loveTimeline",JSON.stringify(entries));
 
   document.getElementById("timelineTitle").value="";
   document.getElementById("timelineDescription").value="";
+
   renderTimeline();
 }
 
 function renderTimeline(){
   const list=document.getElementById("timelineList");
   list.innerHTML="";
+
   getSaved("loveTimeline").forEach((entry,index)=>{
     const item=document.createElement("div");
     item.className="item";
+
     const heading=document.createElement("h3");
     heading.textContent="🌷 "+entry.title;
+
     const date=document.createElement("small");
     date.textContent=entry.date;
+
     const description=document.createElement("p");
     description.textContent=entry.description;
+
     const remove=document.createElement("button");
     remove.className="small-btn";
     remove.textContent="Delete";
+
     remove.onclick=()=>{
       const entries=getSaved("loveTimeline");
       entries.splice(index,1);
       localStorage.setItem("loveTimeline",JSON.stringify(entries));
       renderTimeline();
     };
+
     item.append(heading,date,description,remove);
     list.appendChild(item);
   });
@@ -1047,11 +1152,17 @@ function openGift(index){
 function saveWish(){
   const input=document.getElementById("wishInput");
   const value=input.value.trim();
-  if(!value)return alert("Write a wish first!");
+
+  if(!value){
+    alert("Write a wish first!");
+    return;
+  }
 
   const wishes=getSaved("loveWishes");
   wishes.unshift(value);
+
   localStorage.setItem("loveWishes",JSON.stringify(wishes));
+
   input.value="";
   renderWishes();
 }
@@ -1059,20 +1170,25 @@ function saveWish(){
 function renderWishes(){
   const list=document.getElementById("wishList");
   list.innerHTML="";
+
   getSaved("loveWishes").forEach((wish,index)=>{
     const item=document.createElement("div");
     item.className="item";
+
     const text=document.createElement("p");
     text.textContent="⭐ "+wish;
+
     const remove=document.createElement("button");
     remove.className="small-btn";
     remove.textContent="Delete";
+
     remove.onclick=()=>{
       const wishes=getSaved("loveWishes");
       wishes.splice(index,1);
       localStorage.setItem("loveWishes",JSON.stringify(wishes));
       renderWishes();
     };
+
     item.append(text,remove);
     list.appendChild(item);
   });
@@ -1123,20 +1239,24 @@ let gameInterval=null;
 
 function startHeartGame(){
   if(gameRunning)return;
+
   score=0;
   timeLeft=10;
   gameRunning=true;
+
   document.getElementById("heartScore").textContent=score;
   document.getElementById("heartTimer").textContent="10 seconds remaining";
 
   gameInterval=setInterval(()=>{
     timeLeft--;
+
     document.getElementById("heartTimer").textContent=
       timeLeft+" seconds remaining";
 
     if(timeLeft<=0){
       clearInterval(gameInterval);
       gameRunning=false;
+
       document.getElementById("heartTimer").textContent=
         "Time is up! Your score: "+score+" 💗";
     }
@@ -1145,11 +1265,12 @@ function startHeartGame(){
 
 function tapHeart(){
   if(!gameRunning)return;
+
   score++;
   document.getElementById("heartScore").textContent=score;
 }
 
-/* SECRET WORD */
+/* SECRET MESSAGE */
 
 function unlockSecret(){
   const word=document.getElementById("secretInput").value.trim().toLowerCase();
@@ -1163,7 +1284,7 @@ function unlockSecret(){
   }
 }
 
-/* THEME MOOD */
+/* BACKGROUND THEME */
 
 let softTheme=false;
 
@@ -1184,6 +1305,7 @@ function toggleTheme(){
 renderMemories();
 renderTimeline();
 renderWishes();
+
 </script>
 
 </body>
